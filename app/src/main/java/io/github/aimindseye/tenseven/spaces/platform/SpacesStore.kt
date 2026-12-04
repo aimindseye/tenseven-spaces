@@ -1,0 +1,26 @@
+package io.github.aimindseye.tenseven.spaces.platform
+
+import android.content.Context
+import io.github.aimindseye.tenseven.spaces.core.Appearance
+
+/** The app's own two settings, in its private preferences. Never backed up (allowBackup=false). */
+class SpacesStore(
+    context: Context,
+) {
+    private val preferences = context.applicationContext.getSharedPreferences(NAME, Context.MODE_PRIVATE)
+
+    var appearance: Appearance
+        get() = Appearance.byName(preferences.getString(KEY_APPEARANCE, null))
+        set(value) = preferences.edit().putString(KEY_APPEARANCE, value.name).apply()
+
+    /** True once the user finished the first-run setup; the home screen opens from then on. */
+    var setupDone: Boolean
+        get() = preferences.getBoolean(KEY_SETUP_DONE, false)
+        set(value) = preferences.edit().putBoolean(KEY_SETUP_DONE, value).apply()
+
+    private companion object {
+        const val NAME = "spaces"
+        const val KEY_APPEARANCE = "appearance"
+        const val KEY_SETUP_DONE = "setup_done"
+    }
+}
