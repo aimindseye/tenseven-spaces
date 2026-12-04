@@ -17,10 +17,8 @@ class SetupFlowTest {
         // Android's setup made the Work space.
         step = SetupFlow.next(step, hasWorkSpace = true)
         seen += step
-        step = SetupFlow.next(step, hasWorkSpace = true)
-        seen += step
         assertEquals(SetupStep.entries.toList(), seen)
-        assertEquals(SetupStep.Done, SetupFlow.next(SetupStep.Done, hasWorkSpace = true))
+        assertEquals(SetupStep.Ready, SetupFlow.next(SetupStep.Ready, hasWorkSpace = true))
     }
 
     @Test
@@ -30,10 +28,10 @@ class SetupFlowTest {
     }
 
     @Test
-    fun aPhoneThatAlreadyHasTheWorkSpaceStartsAtItsAppsAndNeverSeesMake() {
-        assertEquals(SetupStep.Apps, SetupFlow.first(hasWorkSpace = true))
-        assertEquals(SetupStep.Apps, SetupFlow.next(SetupStep.Look, hasWorkSpace = true))
-        assertEquals(SetupStep.Look, SetupFlow.previous(SetupStep.Apps, hasWorkSpace = true))
+    fun aPhoneThatAlreadyHasTheWorkSpaceStartsAtReadyAndNeverSeesMake() {
+        assertEquals(SetupStep.Ready, SetupFlow.first(hasWorkSpace = true))
+        assertEquals(SetupStep.Ready, SetupFlow.next(SetupStep.Look, hasWorkSpace = true))
+        assertEquals(SetupStep.Look, SetupFlow.previous(SetupStep.Ready, hasWorkSpace = true))
     }
 
     @Test
@@ -41,14 +39,14 @@ class SetupFlowTest {
         assertNull(SetupFlow.previous(SetupStep.Welcome, hasWorkSpace = false))
         assertEquals(SetupStep.Welcome, SetupFlow.previous(SetupStep.Look, hasWorkSpace = false))
         assertEquals(SetupStep.Look, SetupFlow.previous(SetupStep.Make, hasWorkSpace = false))
-        assertEquals(SetupStep.Make, SetupFlow.previous(SetupStep.Apps, hasWorkSpace = false))
-        assertEquals(SetupStep.Apps, SetupFlow.previous(SetupStep.Done, hasWorkSpace = true))
+        assertEquals(SetupStep.Make, SetupFlow.previous(SetupStep.Ready, hasWorkSpace = false))
     }
 
     @Test
-    fun stepsAreNumberedFromOneAndHaveTitles() {
+    fun fourStepsNumberedFromOneWithTitles() {
+        assertEquals(4, SetupFlow.count)
         assertEquals(1, SetupFlow.number(SetupStep.Welcome))
-        assertEquals(SetupFlow.count, SetupFlow.number(SetupStep.Done))
+        assertEquals(SetupFlow.count, SetupFlow.number(SetupStep.Ready))
         SetupStep.entries.forEach { assertTrue(it.titleKey, it.titleKey in SpacesText.EN) }
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- TenSeven Spaces is never a device admin of the personal side. As the Work space's profile owner it names the
-     profile, forwards its own three actions into it, turns on Play Store, Gmail and the apps the user picks, and
+     profile, turns on Play Store, Gmail and the apps the user picks, and
      removes the Work space (wipe-data, which for a profile owner removes only the profile) when the user confirms
      that inside it. -->
 <device-admin>

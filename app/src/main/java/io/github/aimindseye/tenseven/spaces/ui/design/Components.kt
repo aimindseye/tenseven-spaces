@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -203,6 +205,32 @@ fun ListRow(
     selected: Boolean = false,
     onClick: () -> Unit,
 ) {
+    RowFrame(selected, onClick, modifier) { RowText(title, subtitle) }
+}
+
+/** A row with a tick box, for lists where several can be picked; a tap on the row ticks it. */
+@Composable
+fun TickRow(
+    title: String,
+    ticked: Boolean,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: () -> Unit,
+) {
+    RowFrame(selected, onClick, modifier) {
+        Checkbox(checked = ticked, onCheckedChange = null, modifier = Modifier.padding(start = Spacing.Md))
+        RowText(title, subtitle = null)
+    }
+}
+
+/** A list row's background, accent bar and tap; [content] follows the bar. */
+@Composable
+private fun RowFrame(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    content: @Composable RowScope.() -> Unit,
+) {
     val background = if (selected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent
     Row(
         modifier =
@@ -222,15 +250,23 @@ fun ListRow(
                     if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                 ),
         )
-        Column(Modifier.weight(1f).padding(horizontal = Spacing.Lg), verticalArrangement = Arrangement.Center) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-            if (subtitle != null) {
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        content()
+    }
+}
+
+@Composable
+private fun RowScope.RowText(
+    title: String,
+    subtitle: String?,
+) {
+    Column(Modifier.weight(1f).padding(horizontal = Spacing.Lg), verticalArrangement = Arrangement.Center) {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+        if (subtitle != null) {
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

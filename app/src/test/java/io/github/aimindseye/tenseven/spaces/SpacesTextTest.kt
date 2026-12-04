@@ -58,7 +58,7 @@ class SpacesTextTest {
 
     @Test
     fun linesFillTheirArguments() {
-        assertEquals("Step 2 of 5", SpacesText.t("setup_step", 2, 5))
-        assertEquals("Slack is now in Work.", SpacesText.t("added", "Slack"))
+        assertEquals("Step 2 of 4", SpacesText.t("setup_step", 2, 4))
+        assertEquals("Add 3 to Work", SpacesText.t("add_n", 3))
     }
 }
