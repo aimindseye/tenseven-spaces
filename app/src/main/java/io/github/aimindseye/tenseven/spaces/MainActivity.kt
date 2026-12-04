@@ -10,6 +10,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import io.github.aimindseye.tenseven.spaces.admin.WorkProfileSetup
 import io.github.aimindseye.tenseven.spaces.core.AppChoice
 import io.github.aimindseye.tenseven.spaces.core.Appearance
 import io.github.aimindseye.tenseven.spaces.core.SetupFlow
@@ -47,9 +48,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Opened inside the Work space (it is turned off there, but a shortcut may survive): that copy has no Work
-        // space of its own to manage, so show the Work space options instead.
+        // Opened inside the Work space: by the personal side when Android's setup did not let this copy finish its
+        // own (finishInWork), or from a surviving shortcut. Finish it now (safe to repeat), which turns on the
+        // forwarding and this copy's screens, then show the Work space options.
         if (getSystemService(DevicePolicyManager::class.java).isProfileOwnerApp(packageName)) {
+            WorkProfileSetup.finish(this)
             startActivity(Intent(this, WorkOptionsActivity::class.java))
             finish()
             return
@@ -103,8 +106,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Sends [intent] into the Work space. If the Work copy never finished its setup, there is no forwarding yet: open
+     * the Work copy so it finishes, and ask the user to try again.
+     */
     private fun forward(intent: Intent) {
-        if (!side.forward(intent, ui.appearance)) ui.status = Status(t("could_not_open"), failure = true)
+        val sent = side.forwardingReady() && side.forward(intent, ui.appearance)
+        if (!sent) {
+            side.finishInWork()
+            ui.status = Status(t("could_not_open"), failure = true)
+        }
     }
 
     private fun choose(appearance: Appearance) {
