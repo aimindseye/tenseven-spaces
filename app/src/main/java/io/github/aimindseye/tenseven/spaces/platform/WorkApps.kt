@@ -45,5 +45,5 @@ class WorkApps(
         }.getOrDefault(emptyList())
 
     private fun isInWork(app: ApplicationInfo): Boolean =
-        app.flags and ApplicationInfo.FLAG_INSTALLED != 0 && app.enabled
+        (app.flags and ApplicationInfo.FLAG_INSTALLED) != 0 && app.enabled
 }
