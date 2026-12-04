@@ -2,14 +2,17 @@ package io.github.aimindseye.tenseven.spaces.platform
 
 import android.app.admin.DevicePolicyManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.CrossProfileApps
 import android.content.pm.LauncherActivityInfo
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
 import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
+import io.github.aimindseye.tenseven.spaces.MainActivity
 import io.github.aimindseye.tenseven.spaces.admin.SpacesAdminReceiver
 import io.github.aimindseye.tenseven.spaces.core.AppChoice
 import io.github.aimindseye.tenseven.spaces.core.Appearance
@@ -72,6 +75,27 @@ class PersonalSide(
     fun removeIntent(): Intent = Intent(WorkSpace.ACTION_REMOVE)
 
     fun optionsIntent(): Intent = Intent(WorkSpace.ACTION_OPTIONS)
+
+    /** True when Android forwards [WorkSpace.ACTION_ADD_APP] into the Work space, so the Work copy finished setup. */
+    fun forwardingReady(): Boolean =
+        runCatching {
+            context.packageManager
+                .queryIntentActivities(Intent(WorkSpace.ACTION_ADD_APP), PackageManager.MATCH_DEFAULT_ONLY)
+                .isNotEmpty()
+        }.getOrDefault(false)
+
+    /**
+     * Opens TenSeven Spaces inside the Work space, which finishes its setup there (the forwarding included) if
+     * Android's setup did not let it. False when Android refused or there is no Work space.
+     */
+    fun finishInWork(): Boolean {
+        val work = workSpace() ?: return false
+        return runCatching {
+            context
+                .getSystemService(CrossProfileApps::class.java)
+                .startMainActivity(ComponentName(context, MainActivity::class.java), work)
+        }.isSuccess
+    }
 
     /**
      * Into the Work space through the forwarding it set up. The intent has no package, so Android picks its

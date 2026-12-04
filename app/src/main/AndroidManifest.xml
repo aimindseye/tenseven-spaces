@@ -30,8 +30,8 @@
         android:theme="@android:style/Theme.Material.NoActionBar">
 
         <!-- Setup, then the home screen. WorkProfileSetup turns it off inside the Work space, so the launcher shows
-             one TenSeven Spaces icon, not a second badged one; if it is opened there anyway, it shows the Work space
-             options instead. -->
+             one TenSeven Spaces icon, not a second badged one. Until then the personal side can open it there
+             (CrossProfileApps), and it finishes the Work space's setup and shows its options. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -90,6 +90,7 @@
             android:permission="android.permission.BIND_DEVICE_ADMIN">
             <intent-filter>
                 <action android:name="android.app.action.ADMIN_POLICY_COMPLIANCE" />
+                <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
