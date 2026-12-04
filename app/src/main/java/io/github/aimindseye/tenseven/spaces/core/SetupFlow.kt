@@ -1,6 +1,6 @@
 package io.github.aimindseye.tenseven.spaces.core
 
-/** The first-run setup, in order. */
+/** The first-run setup on the personal side, one screen a step, in order. */
 enum class SetupStep(
     val titleKey: String,
 ) {
@@ -11,23 +11,20 @@ enum class SetupStep(
     Look("appearance"),
 
     /** Android's own setup makes the work profile. */
-    Make("work_space"),
+    Make("make_title"),
 
-    /** Play Store and Gmail are on; add more apps. */
-    Apps("apps_title"),
-
-    /** What to do next. */
-    Done("done_title"),
+    /** Play Store and Gmail are on; apps are added from the Work copy, which opens from here. */
+    Ready("ready_title"),
 }
 
 /** Moves through [SetupStep]s. Pure, so the order and the skips are tested. */
 object SetupFlow {
-    /** Where setup opens: a phone that already has the Work space starts at its apps. */
-    fun first(hasWorkSpace: Boolean): SetupStep = if (hasWorkSpace) SetupStep.Apps else SetupStep.Welcome
+    /** Where setup opens: a phone that already has the Work space starts at Ready. */
+    fun first(hasWorkSpace: Boolean): SetupStep = if (hasWorkSpace) SetupStep.Ready else SetupStep.Welcome
 
     /**
      * The step after [step]. Making the Work space cannot be skipped: until it exists, [SetupStep.Make] stays,
-     * and once it exists that step is passed over.
+     * and once it exists that step is passed over. [SetupStep.Ready] is the last; finishing it leaves setup.
      */
     fun next(
         step: SetupStep,
@@ -35,10 +32,8 @@ object SetupFlow {
     ): SetupStep =
         when (step) {
             SetupStep.Welcome -> SetupStep.Look
-            SetupStep.Look -> if (hasWorkSpace) SetupStep.Apps else SetupStep.Make
-            SetupStep.Make -> if (hasWorkSpace) SetupStep.Apps else SetupStep.Make
-            SetupStep.Apps -> SetupStep.Done
-            SetupStep.Done -> SetupStep.Done
+            SetupStep.Look, SetupStep.Make -> if (hasWorkSpace) SetupStep.Ready else SetupStep.Make
+            SetupStep.Ready -> SetupStep.Ready
         }
 
     /** The step before [step], or null at the start (Back then leaves setup). */
@@ -50,8 +45,7 @@ object SetupFlow {
             SetupStep.Welcome -> null
             SetupStep.Look -> SetupStep.Welcome
             SetupStep.Make -> SetupStep.Look
-            SetupStep.Apps -> if (hasWorkSpace) SetupStep.Look else SetupStep.Make
-            SetupStep.Done -> SetupStep.Apps
+            SetupStep.Ready -> if (hasWorkSpace) SetupStep.Look else SetupStep.Make
         }
 
     /** "Step n of m", counted over every step. */

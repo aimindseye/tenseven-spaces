@@ -26,22 +26,14 @@ data class AppChoice(
     val label: String,
 )
 
+/** What adding [app] to the Work space came to. */
+data class AddOutcome(
+    val app: AppChoice,
+    val added: Boolean,
+)
+
 /** What TenSeven Spaces does with the Work space, without Android, so it can be tested. */
 object WorkSpace {
-    private const val PREFIX = "io.github.aimindseye.tenseven.spaces"
-
-    /** Forwarded from the personal side into the Work space; both are confirmed there first. */
-    const val ACTION_ADD_APP = "$PREFIX.action.ADD_APP"
-    const val ACTION_REMOVE = "$PREFIX.action.REMOVE"
-
-    /** Forwarded into the Work space: its options screen, where every change is made by the user there. */
-    const val ACTION_OPTIONS = "$PREFIX.action.OPTIONS"
-    const val EXTRA_PACKAGE = "$PREFIX.extra.PACKAGE"
-    const val EXTRA_LABEL = "$PREFIX.extra.LABEL"
-
-    /** The personal side's [Appearance] name, so screens inside the Work space look the same. */
-    const val EXTRA_APPEARANCE = "$PREFIX.extra.APPEARANCE"
-
     /**
      * Turned on inside a new Work space without asking, because a work account needs them: Play Store (to install
      * and update work apps) and Gmail. Both are system apps on a phone with Google services; a phone without them
@@ -59,10 +51,6 @@ object WorkSpace {
             "com.microsoft.office.outlook",
             "com.microsoft.teams",
         )
-
-    private const val MAX_PACKAGE_LENGTH = 255
-    private const val MAX_LABEL_LENGTH = 80
-    private val PACKAGE_NAME = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")
 
     fun state(
         hasWorkSpace: Boolean,
@@ -85,16 +73,6 @@ object WorkSpace {
             SpaceState.Paused -> "paused"
         }
 
-    /** A request from another profile names a package; anything that is not a package name is refused. */
-    fun isPackageName(value: String?): Boolean =
-        value != null && value.length <= MAX_PACKAGE_LENGTH && PACKAGE_NAME.matches(value)
-
-    /** The caller's label is shown beside the package name, never instead of it, and kept short. */
-    fun shownLabel(
-        label: String?,
-        packageName: String,
-    ): String = label?.trim()?.take(MAX_LABEL_LENGTH)?.takeIf { it.isNotEmpty() } ?: packageName
-
     /**
      * Apps the user can still add: not TenSeven Spaces itself, not already in Work, one row per app. The
      * [SUGGESTED_WORK_APPS] come first in their order, then the rest by name.
@@ -111,6 +89,24 @@ object WorkSpace {
                 compareBy<AppChoice> { suggestionRank(it.packageName) }
                     .thenBy(String.CASE_INSENSITIVE_ORDER) { it.label },
             )
+
+    /** Whether [packageName] is one of the [SUGGESTED_WORK_APPS], shown under their own heading. */
+    fun isSuggested(packageName: String): Boolean = packageName in SUGGESTED_WORK_APPS
+
+    /** The ticked apps after the user ticks or unticks [packageName]. */
+    fun toggle(
+        ticked: Set<String>,
+        packageName: String,
+    ): Set<String> = if (packageName in ticked) ticked - packageName else ticked + packageName
+
+    /**
+     * Whether the Work copy opens on adding apps: when the personal side opened it (the referrer is this app),
+     * not when the user tapped its briefcase icon in the launcher.
+     */
+    fun opensOnAdd(
+        referrer: String?,
+        ownPackage: String,
+    ): Boolean = referrer == ownPackage
 
     private fun suggestionRank(packageName: String): Int =
         SUGGESTED_WORK_APPS.indexOf(packageName).let { if (it < 0) SUGGESTED_WORK_APPS.size else it }

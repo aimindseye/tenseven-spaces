@@ -27,7 +27,7 @@ standalone app keeps all of its behaviour. This page lists what changed, and wha
 - **Pause or resume Work from the app.** `requestQuietModeEnabled` is allowed only for the default launcher or a
   privileged app, so the app points to quick settings (and the TenSeven launcher) instead.
 - **Remove the Work space from the personal side directly.** Only its profile owner (the copy inside Work) or
-  Android's Settings can; the app forwards the request into Work, where the owner confirms it.
+  Android's Settings can; the app opens the Work copy, where the owner removes it.
 
 ## Device checks still to do
 

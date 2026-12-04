@@ -3,7 +3,7 @@ package io.github.aimindseye.tenseven.spaces.platform
 import android.content.Context
 import io.github.aimindseye.tenseven.spaces.core.Appearance
 
-/** The app's own two settings, in its private preferences. Never backed up (allowBackup=false). */
+/** The app's own settings, in its private preferences. Never backed up (allowBackup=false). */
 class SpacesStore(
     context: Context,
 ) {
@@ -18,9 +18,15 @@ class SpacesStore(
         get() = preferences.getBoolean(KEY_SETUP_DONE, false)
         set(value) = preferences.edit().putBoolean(KEY_SETUP_DONE, value).apply()
 
+    /** Inside the Work space: true once Play Store and Gmail were turned on, so a removed one stays removed. */
+    var defaultAppsOn: Boolean
+        get() = preferences.getBoolean(KEY_DEFAULT_APPS_ON, false)
+        set(value) = preferences.edit().putBoolean(KEY_DEFAULT_APPS_ON, value).apply()
+
     private companion object {
         const val NAME = "spaces"
         const val KEY_APPEARANCE = "appearance"
         const val KEY_SETUP_DONE = "setup_done"
+        const val KEY_DEFAULT_APPS_ON = "default_apps_on"
     }
 }

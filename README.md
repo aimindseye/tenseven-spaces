@@ -26,20 +26,23 @@ against `SHA256SUMS`.
 
 ## What it does
 
-- **Setup** walks through five steps: what a Work space is, the look, making the Work space (Android's own setup
-  screens), work apps, and what to do next.
+- **Setup** walks through four steps, one screen each: what a Work space is, the look, making the Work space
+  (Android's own setup screens), and ready.
 - **Play Store and Gmail are on in Work** as soon as it is made. Open the Gmail with the briefcase, add your work
   account there (Google Workspace or any mail account), then remove it from your personal Gmail. Personal and work
   mail, calendars and notifications then stay apart.
-- **Add apps you already have** to Work, Calendar and other work apps first. Each gets its own copy with its own data.
-  Install anything else from the work Play Store.
+- **Add apps you already have** to Work, several at once: tick them, then add. Calendar and other work apps are
+  suggested first. Each gets its own copy with its own data. Install anything else from the work Play Store.
+- **Two icons.** The personal TenSeven Spaces runs setup and opens the Work space. The one with the briefcase is the
+  Work copy: adding apps, the Work space options and removing it are there. The personal side sends nothing across;
+  it opens the Work copy the way the launcher does.
 - **Work space options**, inside Work: block copying from work apps into personal ones, sharing into work apps, or
   screenshots of work apps (all Allowed until you change them), and set a **Work lock**, a separate PIN for work apps.
 - **Remove the Work space** with every work app and its data. Asked inside Work, and only Y removes it.
 - **TenSeven look by default** (black with the blue accent, like the other TenSeven apps); **phone theme** (Material
   You and light or dark) is a choice in setup and on the home screen.
-- Keys: Up and Down choose, Enter adds or continues, O options, R remove, N next (in setup), L Work lock (in options),
-  Back goes back.
+- Keys: Up and Down choose, Enter opens, continues or adds, Space ticks an app, F finishes setup, R removes the Work
+  space (inside Work), Back goes back.
 
 ## When it works, and when it cannot
 

@@ -3,7 +3,7 @@ package io.github.aimindseye.tenseven.spaces.core
 /**
  * Every line TenSeven Spaces shows, in English, by string resource name. res/values/strings.xml repeats
  * them (SpacesTextTest keeps the two equal) and res/values-<lang>/strings.xml translates them.
- * Single capital letters in hints (O, R, Y, N, L) name keyboard keys.
+ * Single capital letters in hints (F, R, Y, N) name keyboard keys.
  */
 object SpacesText {
     val EN: Map<String, String> =
@@ -23,33 +23,22 @@ object SpacesText {
                 "Your Work space is ready. Add the apps you use for work: each gets its own copy " +
                 "with its own data.",
             "paused" to "Work apps are paused. Turn them on from quick settings or your launcher to add apps.",
-            "in_work" to "%1\$s · in Work",
             "no_apps" to "Every app you have is already in Work.",
-            "could_not_open" to "The Work space did not answer. Try again in a moment.",
             "remove" to "Remove Work space",
-            "add_confirm" to "Add %1\$s (%2\$s) to Work? Enter adds it, Back cancels.",
-            "added" to "%1\$s is now in Work.",
-            "add_failed" to "%1\$s could not be added to Work.",
             "remove_confirm" to
                 "Remove the Work space with every work app and its data? Y removes it, N keeps it.",
             "yes" to "Yes",
             "no" to "No",
-            "hint" to
-                "Up and Down choose an app · Enter adds it · O options · R removes the Work space · Back leaves",
             "options" to "Work space options",
-            "options_intro" to "These apply inside the Work space only. Each starts as Allowed.",
             "option_copy" to "Copy from work apps into personal apps",
             "option_share" to "Share from personal apps into work apps",
             "option_screenshots" to "Screenshots of work apps",
             "allowed" to "Allowed",
             "blocked" to "Blocked",
-            "option_line" to "%1\$s: %2\$s",
             "work_lock" to "Work lock",
             "work_lock_about" to
                 "A separate PIN, pattern or password for work apps, asked when you open them " +
                 "after the phone was locked.",
-            "options_hint" to
-                "Up and Down choose · Enter changes it · L sets the Work lock · Back leaves",
             "options_failed" to "Android did not accept that change.",
             "setup_step" to "Step %1\$s of %2\$s",
             "welcome_title" to "A separate space for work",
@@ -62,19 +51,45 @@ object SpacesText {
             "appearance_tenseven_detail" to "Black with the blue accent, like the other TenSeven apps.",
             "appearance_phone" to "Phone theme",
             "appearance_phone_detail" to "Uses your phone's colours and its light or dark setting.",
-            "apps_title" to "Work apps",
             "apps_defaults" to
                 "Play Store and Gmail are on in Work. Open the Gmail with the briefcase, add your work account " +
                 "there, then remove it from your personal Gmail.",
-            "done_title" to "All set",
-            "done_body" to
-                "Work notifications show with a briefcase. Pause work apps from quick settings when you are off, " +
-                "and set a separate Work lock in Work space options.",
             "next" to "Next",
             "finish" to "Finish",
             "setup_hint" to "Enter continues · Up and Down choose · Back returns",
-            "apps_hint" to "Up and Down choose an app · Enter adds it · N next · Back returns",
             "setup_again" to "Run setup again",
+            "make_title" to "Make the Work space",
+            "ready_title" to "Work space is ready",
+            "look_body" to "How TenSeven Spaces looks. You can change it later.",
+            "make_body" to "Android shows its own screens next. Tap through them; it takes about a minute.",
+            "make_defaults" to "Play Store and Gmail are turned on in Work for you.",
+            "ready_next" to
+                "Next, choose which of your apps also go into Work. That screen opens inside Work, with the " +
+                "briefcase.",
+            "add_apps" to "Add work apps",
+            "back" to "Back",
+            "welcome_hint" to "Enter continues · Back leaves",
+            "make_hint" to "Enter makes it · Back returns",
+            "ready_hint" to "Enter adds apps · F finishes · Back returns",
+            "open_failed" to
+                "The Work space did not open. If this keeps happening, remove the work profile in Settings and " +
+                "run setup again.",
+            "opens_in_work" to "Opens inside Work",
+            "home_hint" to "Up and Down choose · Enter opens · Back leaves",
+            "inside_work" to "Inside Work",
+            "in_work_count" to "Apps in Work: %1\$d",
+            "work_hint" to "Up and Down choose · Enter opens or changes · R removes · Back leaves",
+            "add_body" to "Pick every app you want in Work. Each gets its own copy with its own data.",
+            "suggested" to "Suggested",
+            "all_apps" to "All apps",
+            "add_n" to "Add %1\$d to Work",
+            "add_hint" to "Up and Down choose · Space ticks · Enter adds · Back leaves",
+            "added_title" to "Added to Work",
+            "added_one" to "Added",
+            "not_added" to "Could not be added",
+            "added_body" to "They are in your app list with the briefcase badge.",
+            "add_more" to "Add more",
+            "done" to "Done",
         )
 
     val t = AppTexts(EN)

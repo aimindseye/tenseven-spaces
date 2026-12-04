@@ -16,25 +16,6 @@ class WorkSpaceTest {
     }
 
     @Test
-    fun onlyPackageNamesAreAcceptedFromAnotherProfile() {
-        assertTrue(WorkSpace.isPackageName("com.slack"))
-        assertTrue(WorkSpace.isPackageName("io.github.aimindseye.tenseven.keyboard"))
-        assertFalse(WorkSpace.isPackageName(null))
-        assertFalse(WorkSpace.isPackageName("slack"))
-        assertFalse(WorkSpace.isPackageName("com.slack/.Main"))
-        assertFalse(WorkSpace.isPackageName("com..slack"))
-        assertFalse(WorkSpace.isPackageName("a." + "b".repeat(300)))
-    }
-
-    @Test
-    fun theCallersLabelIsShortAndNeverEmpty() {
-        assertEquals("com.slack", WorkSpace.shownLabel("  ", "com.slack"))
-        assertEquals("com.slack", WorkSpace.shownLabel(null, "com.slack"))
-        assertEquals(80, WorkSpace.shownLabel("x".repeat(200), "com.slack").length)
-        assertEquals("Slack", WorkSpace.shownLabel(" Slack ", "com.slack"))
-    }
-
-    @Test
     fun addableLeavesOutItselfAndAppsAlreadyInWorkSortedByName() {
         val own = "io.github.aimindseye.tenseven.spaces"
         val apps =
@@ -66,7 +47,6 @@ class WorkSpaceTest {
     @Test
     fun playStoreAndGmailAreTurnedOnInWorkAndAreNotOfferedAgainOnceThere() {
         assertEquals(listOf("com.android.vending", "com.google.android.gm"), WorkSpace.DEFAULT_WORK_APPS)
-        WorkSpace.DEFAULT_WORK_APPS.forEach { assertTrue(it, WorkSpace.isPackageName(it)) }
         val apps = listOf(AppChoice("com.google.android.gm", "Gmail"), AppChoice("com.android.vending", "Play Store"))
         assertTrue(
             WorkSpace
@@ -95,14 +75,24 @@ class WorkSpaceTest {
     }
 
     @Test
-    fun actionsAndExtrasAreTheAppsOwn() {
-        listOf(
-            WorkSpace.ACTION_ADD_APP,
-            WorkSpace.ACTION_REMOVE,
-            WorkSpace.ACTION_OPTIONS,
-            WorkSpace.EXTRA_PACKAGE,
-            WorkSpace.EXTRA_LABEL,
-            WorkSpace.EXTRA_APPEARANCE,
-        ).forEach { assertTrue(it, it.startsWith("io.github.aimindseye.tenseven.spaces.")) }
+    fun tickingTwiceUnticks() {
+        val once = WorkSpace.toggle(emptySet(), "com.slack")
+        assertEquals(setOf("com.slack"), once)
+        assertEquals(setOf("com.slack", "com.zoom"), WorkSpace.toggle(once, "com.zoom"))
+        assertTrue(WorkSpace.toggle(once, "com.slack").isEmpty())
+    }
+
+    @Test
+    fun theWorkCopyOpensOnAddingAppsOnlyWhenThePersonalSideOpenedIt() {
+        val own = "io.github.aimindseye.tenseven.spaces"
+        assertTrue(WorkSpace.opensOnAdd(own, own))
+        assertFalse(WorkSpace.opensOnAdd("com.android.launcher3", own))
+        assertFalse(WorkSpace.opensOnAdd(null, own))
+    }
+
+    @Test
+    fun suggestedAppsAreMarked() {
+        assertTrue(WorkSpace.isSuggested("com.google.android.calendar"))
+        assertFalse(WorkSpace.isSuggested("com.android.chrome"))
     }
 }

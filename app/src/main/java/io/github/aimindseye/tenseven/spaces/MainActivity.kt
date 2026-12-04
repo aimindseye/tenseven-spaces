@@ -11,7 +11,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import io.github.aimindseye.tenseven.spaces.admin.WorkProfileSetup
-import io.github.aimindseye.tenseven.spaces.core.AppChoice
 import io.github.aimindseye.tenseven.spaces.core.Appearance
 import io.github.aimindseye.tenseven.spaces.core.SetupFlow
 import io.github.aimindseye.tenseven.spaces.core.SetupStep
@@ -20,6 +19,7 @@ import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
 import io.github.aimindseye.tenseven.spaces.platform.PersonalSide
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
+import io.github.aimindseye.tenseven.spaces.ui.HomeRow
 import io.github.aimindseye.tenseven.spaces.ui.HomeScreen
 import io.github.aimindseye.tenseven.spaces.ui.SetupScreen
 import io.github.aimindseye.tenseven.spaces.ui.SpacesActions
@@ -28,12 +28,13 @@ import io.github.aimindseye.tenseven.spaces.ui.Status
 import io.github.aimindseye.tenseven.spaces.ui.design.KeyRoot
 import io.github.aimindseye.tenseven.spaces.ui.design.SpacesTheme
 import io.github.aimindseye.tenseven.spaces.ui.design.isEnter
-import io.github.aimindseye.tenseven.spaces.work.WorkOptionsActivity
+import io.github.aimindseye.tenseven.spaces.work.WorkActivity
 
 /**
- * The personal side of TenSeven Spaces: the first-run setup, then the home screen. It makes the Work space with
- * Android's own managed-profile setup, offers apps to add, and asks the copy inside the Work space to change its
- * options or remove it; every such request is confirmed again inside the Work space.
+ * TenSeven Spaces' launcher entry, in both profiles. On the personal side: the first-run setup, then the home
+ * screen. It makes the Work space with Android's own managed-profile setup and opens the copy inside it, where apps
+ * are added and the Work space's options are. Inside the Work space (the briefcase icon) it finishes the Work
+ * space's setup and opens the Work copy's own screens.
  */
 class MainActivity : ComponentActivity() {
     private val store by lazy { SpacesStore(this) }
@@ -48,13 +49,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Opened inside the Work space: by the personal side when Android's setup did not let this copy finish its
-        // own (finishInWork), or from a surviving shortcut. Finish it now (safe to repeat), which turns on the
-        // forwarding and this copy's screens, then show the Work space options.
         if (getSystemService(DevicePolicyManager::class.java).isProfileOwnerApp(packageName)) {
-            WorkProfileSetup.finish(this)
-            startActivity(Intent(this, WorkOptionsActivity::class.java))
-            finish()
+            openWorkScreens()
             return
         }
         enableEdgeToEdge()
@@ -72,6 +68,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Inside the Work space: finish its setup (safe to repeat), then its screens; adding apps when sent here. */
+    private fun openWorkScreens() {
+        WorkProfileSetup.finish(this)
+        val add = WorkSpace.opensOnAdd(referrer?.host, packageName)
+        startActivity(Intent(this, WorkActivity::class.java).putExtra(WorkActivity.EXTRA_ADD, add))
+        finish()
+    }
+
     override fun onResume() {
         super.onResume()
         refresh()
@@ -79,10 +83,9 @@ class MainActivity : ComponentActivity() {
 
     private fun refresh() {
         ui.space = side.state()
-        ui.apps = if (ui.space == SpaceState.On) side.addableApps() else emptyList()
-        ui.selected = WorkSpace.move(ui.selected, 0, ui.apps.size)
-        // Android's setup has finished making the Work space: carry on to its apps.
-        if (ui.step == SetupStep.Make && ui.space != SpaceState.None && ui.space != SpaceState.NotAllowed) next()
+        ui.selected = WorkSpace.move(ui.selected, 0, ui.homeRows.size)
+        // Android's setup has finished making the Work space: carry on.
+        if (ui.step == SetupStep.Make && hasWorkSpace()) next()
     }
 
     private fun hasWorkSpace(): Boolean = ui.space == SpaceState.On || ui.space == SpaceState.Paused
@@ -90,11 +93,22 @@ class MainActivity : ComponentActivity() {
     private fun next() {
         val step = ui.step ?: return
         ui.status = null
-        if (step == SetupStep.Done) {
+        if (step == SetupStep.Ready) {
             store.setupDone = true
+            ui.selected = 0
             ui.step = null
         } else {
             ui.step = SetupFlow.next(step, hasWorkSpace())
+        }
+    }
+
+    private fun back() {
+        val previous = ui.step?.let { SetupFlow.previous(it, hasWorkSpace()) }
+        if (previous == null) {
+            finish()
+        } else {
+            ui.status = null
+            ui.step = previous
         }
     }
 
@@ -106,16 +120,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /**
-     * Sends [intent] into the Work space. If the Work copy never finished its setup, there is no forwarding yet: open
-     * the Work copy so it finishes, and ask the user to try again.
-     */
-    private fun forward(intent: Intent) {
-        val sent = side.forwardingReady() && side.forward(intent, ui.appearance)
-        if (!sent) {
-            side.finishInWork()
-            ui.status = Status(t("could_not_open"), failure = true)
-        }
+    private fun openWork() {
+        ui.status =
+            when {
+                ui.space == SpaceState.Paused -> Status(t("paused"), failure = true)
+                side.openWork() -> null
+                else -> Status(t("open_failed"), failure = true)
+            }
     }
 
     private fun choose(appearance: Appearance) {
@@ -129,9 +140,9 @@ class MainActivity : ComponentActivity() {
             when (ui.step) {
                 null -> homeKey(event.keyCode)
                 SetupStep.Look -> lookKey(event.keyCode)
-                SetupStep.Apps -> appsKey(event.keyCode)
+                SetupStep.Ready -> readyKey(event.keyCode)
                 SetupStep.Make -> enterDoes(event.keyCode, ui.space == SpaceState.None, ::make)
-                SetupStep.Welcome, SetupStep.Done -> enterDoes(event.keyCode, true, ::next)
+                SetupStep.Welcome -> enterDoes(event.keyCode, true, ::next)
             }
 
     /** Enter runs [action] when [allowed]; true if it did. */
@@ -141,23 +152,10 @@ class MainActivity : ComponentActivity() {
         action: () -> Unit,
     ): Boolean = (isEnter(keyCode) && allowed).also { if (it) action() }
 
-    /** Up and Down move the selection, Enter adds the selected app. False when the key is not one of them. */
-    private fun appKey(keyCode: Int): Boolean =
-        when {
-            keyCode == KeyEvent.KEYCODE_DPAD_UP -> true.also { moveApp(-1) }
-            keyCode == KeyEvent.KEYCODE_DPAD_DOWN -> true.also { moveApp(1) }
-            isEnter(keyCode) -> true.also { ui.apps.getOrNull(ui.selected)?.let { forward(side.addIntent(it)) } }
-            else -> false
-        }
-
-    private fun moveApp(delta: Int) {
-        ui.selected = WorkSpace.move(ui.selected, delta, ui.apps.size)
-    }
-
-    private fun appsKey(keyCode: Int): Boolean =
+    private fun readyKey(keyCode: Int): Boolean =
         when (keyCode) {
-            KeyEvent.KEYCODE_N -> true.also { next() }
-            else -> appKey(keyCode)
+            KeyEvent.KEYCODE_F -> true.also { next() }
+            else -> enterDoes(keyCode, true, ::openWork)
         }
 
     private fun lookKey(keyCode: Int): Boolean =
@@ -174,42 +172,43 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun homeKey(keyCode: Int): Boolean {
-        val on = ui.space == SpaceState.On
+        val rows = ui.homeRows
         return when {
-            keyCode == KeyEvent.KEYCODE_O && on -> true.also { forward(side.optionsIntent()) }
-            keyCode == KeyEvent.KEYCODE_R && hasWorkSpace() -> true.also { forward(side.removeIntent()) }
+            keyCode == KeyEvent.KEYCODE_DPAD_UP -> true.also { moveHome(-1) }
+            keyCode == KeyEvent.KEYCODE_DPAD_DOWN -> true.also { moveHome(1) }
             keyCode == KeyEvent.KEYCODE_ESCAPE -> true.also { finish() }
-            on -> appKey(keyCode)
-            else -> enterDoes(keyCode, ui.space == SpaceState.None, ::make)
+            ui.space == SpaceState.None -> enterDoes(keyCode, true, ::make)
+            else -> enterDoes(keyCode, rows.isNotEmpty()) { open(rows[ui.selected]) }
+        }
+    }
+
+    private fun moveHome(delta: Int) {
+        ui.selected = WorkSpace.move(ui.selected, delta, ui.homeRows.size)
+    }
+
+    private fun open(row: HomeRow) {
+        when (row) {
+            HomeRow.AddApps, HomeRow.Options -> openWork()
+            HomeRow.TenSeven -> choose(Appearance.TenSeven)
+            HomeRow.Phone -> choose(Appearance.Phone)
         }
     }
 
     /** Back in setup goes one step back; on the first step, or on the home screen, it leaves. */
     private inner class BackInSetup : OnBackPressedCallback(true) {
-        override fun handleOnBackPressed() {
-            val step = ui.step
-            val previous = step?.let { SetupFlow.previous(it, hasWorkSpace()) }
-            if (previous == null) {
-                finish()
-            } else {
-                ui.status = null
-                ui.step = previous
-            }
-        }
+        override fun handleOnBackPressed() = back()
     }
 
     private inner class Actions : SpacesActions {
         override fun next() = this@MainActivity.next()
 
+        override fun back() = this@MainActivity.back()
+
         override fun make() = this@MainActivity.make()
 
-        override fun add(app: AppChoice) = forward(side.addIntent(app))
+        override fun openWork() = this@MainActivity.openWork()
 
         override fun choose(appearance: Appearance) = this@MainActivity.choose(appearance)
-
-        override fun options() = forward(side.optionsIntent())
-
-        override fun remove() = forward(side.removeIntent())
 
         override fun setupAgain() {
             ui.status = null
