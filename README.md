@@ -39,6 +39,14 @@ against `SHA256SUMS`.
   it opens the Work copy the way the launcher does.
 - **Work space options**, inside Work: block copying from work apps into personal ones, sharing into work apps, or
   screenshots of work apps (all Allowed until you change them), and set a **Work lock**, a separate PIN for work apps.
+- **Work apps connected to personal** (on by default, a Work space option): every app in Work, plus TenSeven
+  Calendar, Tasks and Notes, may connect to its own personal copy through Android's connected work and personal apps.
+  An app uses it only if it asks for it, and you approve each one once in Android Settings > Connected work & personal
+  apps. This is how TenSeven Calendar and Tasks show your Work items to the personal side, and so to Cosgrove ("how
+  does my evening look?"), which stays in Personal. The list is kept up to date as you add apps. Turn the option off
+  to disconnect them all.
+- **Work contacts in personal apps.** Android's work-contacts search is left on, so personal apps such as the Phone,
+  Messages and Cosgrove find a Work contact's name, number and email (not addresses or birthdays).
 - **Remove the Work space** with every work app and its data. Asked inside Work, and only Y removes it.
 - **TenSeven look by default** (black with the blue accent, like the other TenSeven apps); **phone theme** (Material
   You and light or dark) is a choice in setup and on the home screen.
@@ -59,7 +67,8 @@ your employer's manager later, remove this Work space first. Details, and what c
 Ported from Sable Spaces in SableOS (`aimindseye/zinwaq25-sableos`), with its tests and translations. Unit tests,
 Android Lint, detekt, ktlint and the release build pass. **Not yet tested on a device as a standalone app.** Check on a
 Titan 2: setup on a phone with no work profile, Play Store and Gmail present in Work, adding a work Google account,
-adding Calendar, each option, the Work lock, pausing from quick settings, and removing the Work space.
+adding Calendar, each option (including Work apps connected to personal, with TenSeven Calendar approved in Android
+Settings), the Work lock, pausing from quick settings, and removing the Work space.
 
 - `minSdk` 34 (Android 14, like the other TenSeven apps); built for and targeting Android 16.
 - Permissions: **none**. As the Work space's profile owner it asks only for the `wipe-data` admin policy, which for a
