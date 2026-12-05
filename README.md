@@ -30,7 +30,8 @@ against `SHA256SUMS`.
   (Android's own setup screens), and ready.
 - **Play Store and Gmail are on in Work** as soon as it is made. Open the Gmail with the briefcase, add your work
   account there (Google Workspace or any mail account), then remove it from your personal Gmail. Personal and work
-  mail, calendars and notifications then stay apart.
+  mail, calendars and notifications then stay apart. The other apps Android puts in a new work profile (Contacts,
+  Files and the like) are hidden, not removed: add them back from Add work apps.
 - **Add apps you already have** to Work, several at once: tick them, then add. Calendar and other work apps are
   suggested first. Each gets its own copy with its own data. Install anything else from the work Play Store.
 - **Two icons.** The personal TenSeven Spaces runs setup and opens the Work space. The one with the briefcase is the

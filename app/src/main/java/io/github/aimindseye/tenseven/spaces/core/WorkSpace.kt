@@ -90,6 +90,15 @@ object WorkSpace {
                     .thenBy(String.CASE_INSENSITIVE_ORDER) { it.label },
             )
 
+    /**
+     * The apps to hide in a new Work space: what Android put there on its own (Contacts, Files and the like),
+     * leaving [DEFAULT_WORK_APPS] and TenSeven Spaces itself.
+     */
+    fun extrasToHide(
+        inWork: Set<String>,
+        ownPackage: String,
+    ): Set<String> = inWork - DEFAULT_WORK_APPS.toSet() - ownPackage
+
     /** Whether [packageName] is one of the [SUGGESTED_WORK_APPS], shown under their own heading. */
     fun isSuggested(packageName: String): Boolean = packageName in SUGGESTED_WORK_APPS
 

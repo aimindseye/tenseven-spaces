@@ -95,4 +95,22 @@ class WorkSpaceTest {
         assertTrue(WorkSpace.isSuggested("com.google.android.calendar"))
         assertFalse(WorkSpace.isSuggested("com.android.chrome"))
     }
+
+    @Test
+    fun onlyTheAppsAndroidAddedOnItsOwnAreHidden() {
+        val own = "io.github.aimindseye.tenseven.spaces"
+        val inWork =
+            setOf(
+                "com.android.vending",
+                "com.google.android.gm",
+                own,
+                "com.android.contacts",
+                "com.google.android.documentsui",
+            )
+        assertEquals(
+            setOf("com.android.contacts", "com.google.android.documentsui"),
+            WorkSpace.extrasToHide(inWork, own),
+        )
+        assertTrue(WorkSpace.extrasToHide(setOf(own, "com.android.vending"), own).isEmpty())
+    }
 }

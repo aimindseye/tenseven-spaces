@@ -23,10 +23,16 @@ class SpacesStore(
         get() = preferences.getBoolean(KEY_DEFAULT_APPS_ON, false)
         set(value) = preferences.edit().putBoolean(KEY_DEFAULT_APPS_ON, value).apply()
 
+    /** Inside the Work space: true once the apps Android added on its own were hidden, so it happens only once. */
+    var extrasHidden: Boolean
+        get() = preferences.getBoolean(KEY_EXTRAS_HIDDEN, false)
+        set(value) = preferences.edit().putBoolean(KEY_EXTRAS_HIDDEN, value).apply()
+
     private companion object {
         const val NAME = "spaces"
         const val KEY_APPEARANCE = "appearance"
         const val KEY_SETUP_DONE = "setup_done"
         const val KEY_DEFAULT_APPS_ON = "default_apps_on"
+        const val KEY_EXTRAS_HIDDEN = "extras_hidden"
     }
 }

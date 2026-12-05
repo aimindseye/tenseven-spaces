@@ -9,12 +9,14 @@ import io.github.aimindseye.tenseven.spaces.MainActivity
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
+import io.github.aimindseye.tenseven.spaces.platform.WorkApps
 
 /**
- * Finishes the Work space from inside it: names it Work, turns on Play Store and Gmail the first time, and turns the
- * profile on. Nothing is forwarded across profiles: the personal side opens this copy like the launcher does, and
- * every change is made on its screens. No other policy is set: every option starts as Allowed. Safe to run any
- * number of times: Android's setup, the first opening and every app update call it.
+ * Finishes the Work space from inside it: names it Work, the first time turns on Play Store and Gmail and hides the
+ * other apps Android put there, and turns the profile on. Nothing is forwarded across profiles: the personal side
+ * opens this copy like the launcher does, and every change is made on its screens. No other policy is set: every
+ * option starts as Allowed. Safe to run any number of times: Android's setup, the first opening and every app update
+ * call it.
  */
 object WorkProfileSetup {
     private const val TAG = "TenSevenSpaces"
@@ -36,9 +38,27 @@ object WorkProfileSetup {
                 WorkSpace.DEFAULT_WORK_APPS.forEach { turnOn(dpm, admin, it) }
                 store.defaultAppsOn = true
             }
+            if (!store.extrasHidden) {
+                hideExtras(context, dpm, admin)
+                store.extrasHidden = true
+            }
             dpm.setProfileEnabled(admin)
         } catch (e: SecurityException) {
             Log.w(TAG, "Android refused part of the Work space setup", e)
+        }
+    }
+
+    /**
+     * Hides the apps Android puts in a new work profile on its own (Contacts, Files and the like, which vary by
+     * phone), keeping Play Store, Gmail and TenSeven Spaces. Hidden, not removed: Add work apps brings one back.
+     */
+    private fun hideExtras(
+        context: Context,
+        dpm: DevicePolicyManager,
+        admin: ComponentName,
+    ) {
+        WorkSpace.extrasToHide(WorkApps(context).inWorkPackages(), context.packageName).forEach { pkg ->
+            if (!dpm.setApplicationHidden(admin, pkg, true)) Log.w(TAG, "Could not hide $pkg in the Work space")
         }
     }
 
@@ -58,14 +78,15 @@ object WorkProfileSetup {
     }
 
     /**
-     * Turns [pkg] on inside the Work space: a system app is enabled, any other app the personal side has is
-     * installed here too with its own data. False if neither worked (the phone does not have it).
+     * Turns [pkg] on inside the Work space: a hidden app is shown again, a system app is enabled, any other app the
+     * personal side has is installed here too with its own data. False if none worked (the phone does not have it).
      */
     fun turnOn(
         dpm: DevicePolicyManager,
         admin: ComponentName,
         pkg: String,
     ): Boolean {
+        val shown = dpm.isApplicationHidden(admin, pkg) && dpm.setApplicationHidden(admin, pkg, false)
         val enabled =
             try {
                 dpm.enableSystemApp(admin, pkg)
@@ -76,7 +97,7 @@ object WorkProfileSetup {
                 Log.w(TAG, "Could not turn on $pkg in the Work space", e)
                 false
             }
-        return enabled || install(dpm, admin, pkg)
+        return enabled || install(dpm, admin, pkg) || shown
     }
 
     private fun install(

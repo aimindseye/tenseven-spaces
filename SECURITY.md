@@ -13,7 +13,7 @@ those powers small and in the owner's hands:
 - **One admin policy.** `device_admin.xml` lists only `wipe-data`. For a profile owner, `wipeData` removes the Work
   space and its data and nothing on the personal side. `tests/run.sh` fails if another policy is added.
 - **No policy is set without the owner.** When the Work space is made, the app names it, turns on Play Store and
-  Gmail there once, and enables the profile. Nothing else: the copy, share and
+  Gmail there once, hides the other apps Android put there (each can be added back), and enables the profile. Nothing else: the copy, share and
   screenshot options all start as Allowed and change only by a key press or tap on the options screen inside Work.
   It sets no network, logging, VPN, certificate, app-restriction or monitoring policy, and it never reads work data.
 - **Nothing crosses from the personal side.** No cross-profile intent filters are set (and any an earlier version
@@ -22,7 +22,8 @@ those powers small and in the owner's hands:
   (removal needs Y). Those screens are not exported and do nothing unless this copy is the profile owner.
 - **Provisioning screens are system-only.** The `GET_PROVISIONING_MODE` and `ADMIN_POLICY_COMPLIANCE` activities and
   the admin receiver require `BIND_DEVICE_ADMIN`, which only the system holds.
-- **Nothing to leak.** Three settings (the look, whether setup is done and whether Play Store and Gmail were turned on) live in private preferences. Cloud backup and
+- **Nothing to leak.** A few settings (the look, whether setup is done, and whether the Work space's first
+  apps were set up) live in private preferences. Cloud backup and
   device-to-device transfer are off (`allowBackup=false`, `data_extraction_rules.xml`).
 
 In scope: anything that lets another app add apps to Work, change its options or remove it without the owner's
