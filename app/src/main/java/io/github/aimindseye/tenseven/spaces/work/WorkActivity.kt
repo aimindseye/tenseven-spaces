@@ -11,6 +11,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import io.github.aimindseye.tenseven.spaces.admin.CrossProfileAccess
 import io.github.aimindseye.tenseven.spaces.admin.SpacesAdminReceiver
 import io.github.aimindseye.tenseven.spaces.admin.WorkProfileSetup
 import io.github.aimindseye.tenseven.spaces.core.AddOutcome
@@ -38,6 +39,7 @@ class WorkActivity : ComponentActivity() {
     private lateinit var dpm: DevicePolicyManager
     private val admin by lazy { SpacesAdminReceiver.component(this) }
     private val apps by lazy { WorkApps(this) }
+    private val crossProfile by lazy { CrossProfileAccess(dpm, admin) }
     private val ui = WorkUi()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -131,6 +133,7 @@ class WorkActivity : ComponentActivity() {
             WorkOption.COPY_OUT -> restricted(UserManager.DISALLOW_CROSS_PROFILE_COPY_PASTE)
             WorkOption.SHARE_IN -> restricted(UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE)
             WorkOption.SCREENSHOTS -> dpm.getScreenCaptureDisabled(admin)
+            WorkOption.CONNECTED_APPS -> crossProfile.connectedBlocked()
         }
 
     private fun restricted(key: String): Boolean = dpm.getUserRestrictions(admin).getBoolean(key, false)
@@ -143,6 +146,7 @@ class WorkActivity : ComponentActivity() {
                     WorkOption.COPY_OUT -> restrict(UserManager.DISALLOW_CROSS_PROFILE_COPY_PASTE, block)
                     WorkOption.SHARE_IN -> restrict(UserManager.DISALLOW_SHARE_INTO_MANAGED_PROFILE, block)
                     WorkOption.SCREENSHOTS -> dpm.setScreenCaptureDisabled(admin, block)
+                    WorkOption.CONNECTED_APPS -> crossProfile.setConnectedBlocked(block)
                 }
                 null
             } catch (e: SecurityException) {

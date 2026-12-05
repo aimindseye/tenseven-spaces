@@ -22,6 +22,7 @@
     <string name="option_copy">Copy from work apps into personal apps</string>
     <string name="option_share">Share from personal apps into work apps</string>
     <string name="option_screenshots">Screenshots of work apps</string>
+    <string name="option_connected">Calendar, Tasks and Notes connected to Work</string>
     <string name="allowed">Allowed</string>
     <string name="blocked">Blocked</string>
     <string name="work_lock">Work lock</string>

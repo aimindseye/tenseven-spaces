@@ -18,6 +18,7 @@
     <string name="option_copy">Aus Arbeits-Apps in private Apps kopieren</string>
     <string name="option_share">Aus privaten Apps in Arbeits-Apps teilen</string>
     <string name="option_screenshots">Bildschirmfotos von Arbeits-Apps</string>
+    <string name="option_connected">Calendar, Tasks und Notes mit Arbeit verbunden</string>
     <string name="allowed">Erlaubt</string>
     <string name="blocked">Gesperrt</string>
     <string name="work_lock">Arbeitssperre</string>

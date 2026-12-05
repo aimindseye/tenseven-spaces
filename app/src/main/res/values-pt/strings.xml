@@ -18,6 +18,7 @@
     <string name="option_copy">Copiar de apps de trabalho para apps pessoais</string>
     <string name="option_share">Compartilhar de apps pessoais para apps de trabalho</string>
     <string name="option_screenshots">Capturas de tela de apps de trabalho</string>
+    <string name="option_connected">Calendar, Tasks e Notes conectados ao Trabalho</string>
     <string name="allowed">Permitido</string>
     <string name="blocked">Bloqueado</string>
     <string name="work_lock">Bloqueio de trabalho</string>

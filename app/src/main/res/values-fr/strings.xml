@@ -18,6 +18,7 @@
     <string name="option_copy">Copier des applis professionnelles vers les applis personnelles</string>
     <string name="option_share">Partager des applis personnelles vers les applis professionnelles</string>
     <string name="option_screenshots">Captures d\'écran des applis professionnelles</string>
+    <string name="option_connected">Calendar, Tasks et Notes reliées au profil pro</string>
     <string name="allowed">Autorisé</string>
     <string name="blocked">Bloqué</string>
     <string name="work_lock">Verrouillage professionnel</string>

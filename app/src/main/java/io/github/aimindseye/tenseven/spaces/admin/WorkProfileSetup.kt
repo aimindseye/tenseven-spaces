@@ -14,9 +14,10 @@ import io.github.aimindseye.tenseven.spaces.platform.WorkApps
 /**
  * Finishes the Work space from inside it: names it Work, the first time turns on Play Store and Gmail and hides the
  * other apps Android put there, and turns the profile on. Nothing is forwarded across profiles: the personal side
- * opens this copy like the launcher does, and every change is made on its screens. No other policy is set: every
- * option starts as Allowed. Safe to run any number of times: Android's setup, the first opening and every app update
- * call it.
+ * opens this copy like the launcher does, and every change is made on its screens. The first time it also lets
+ * TenSeven Calendar, Tasks and Notes connect to their Work copies (the owner's choice; an option inside Work). No
+ * other policy is set: every option starts as Allowed. Safe to run any number of times: Android's setup, the first
+ * opening and every app update call it.
  */
 object WorkProfileSetup {
     private const val TAG = "TenSevenSpaces"
@@ -37,6 +38,10 @@ object WorkProfileSetup {
             if (!store.defaultAppsOn) {
                 WorkSpace.DEFAULT_WORK_APPS.forEach { turnOn(dpm, admin, it) }
                 store.defaultAppsOn = true
+            }
+            if (!store.crossProfileOn) {
+                CrossProfileAccess(dpm, admin).setConnectedBlocked(false)
+                store.crossProfileOn = true
             }
             if (!store.extrasHidden) {
                 hideExtras(context, dpm, admin)

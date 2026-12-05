@@ -71,7 +71,20 @@ class WorkSpaceTest {
         WorkOption.entries.forEach { assertTrue(it.key, it.key in SpacesText.EN) }
         assertEquals("allowed", WorkSpace.optionValueKey(blocked = false))
         assertEquals("blocked", WorkSpace.optionValueKey(blocked = true))
-        assertEquals(3, WorkOption.entries.size)
+        assertEquals(4, WorkOption.entries.size)
+    }
+
+    @Test
+    fun connectedAppsListKeepsOtherApps() {
+        val ours = setOf("a", "b")
+        assertTrue(ConnectedApps.leavesOut(emptySet(), ours))
+        assertTrue(ConnectedApps.leavesOut(setOf("a"), ours))
+        assertFalse(ConnectedApps.leavesOut(setOf("a", "b", "c"), ours))
+        assertTrue(ConnectedApps.leavesOut(null, ours))
+        assertEquals(setOf("c", "a", "b"), ConnectedApps.changeList(setOf("c"), ours, block = false))
+        assertEquals(setOf("c"), ConnectedApps.changeList(setOf("a", "c"), ours, block = true))
+        assertEquals(ours, ConnectedApps.changeList(null, ours, block = false))
+        assertTrue("io.github.aimindseye.tenseven.calendar" in ConnectedApps.PACKAGES)
     }
 
     @Test
