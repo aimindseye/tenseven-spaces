@@ -18,7 +18,7 @@
     <string name="option_copy">Kopiëren van werk-apps naar persoonlijke apps</string>
     <string name="option_share">Delen van persoonlijke apps naar werk-apps</string>
     <string name="option_screenshots">Schermafbeeldingen van werk-apps</string>
-    <string name="option_connected">Calendar, Tasks en Notes verbonden met Werk</string>
+    <string name="option_connected">Werk-apps verbonden met persoonlijk</string>
     <string name="allowed">Toegestaan</string>
     <string name="blocked">Geblokkeerd</string>
     <string name="work_lock">Werkvergrendeling</string>

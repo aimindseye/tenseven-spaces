@@ -18,7 +18,7 @@
     <string name="option_copy">ورک ایپس سے ذاتی ایپس میں کاپی کرنا</string>
     <string name="option_share">ذاتی ایپس سے ورک ایپس میں شیئر کرنا</string>
     <string name="option_screenshots">ورک ایپس کے اسکرین شاٹس</string>
-    <string name="option_connected">Calendar، Tasks اور Notes ورک سے منسلک</string>
+    <string name="option_connected">ورک ایپس ذاتی سے منسلک</string>
     <string name="allowed">اجازت ہے</string>
     <string name="blocked">بلاک ہے</string>
     <string name="work_lock">ورک لاک</string>

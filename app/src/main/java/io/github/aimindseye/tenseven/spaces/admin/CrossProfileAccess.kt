@@ -5,19 +5,23 @@ import android.content.ComponentName
 import io.github.aimindseye.tenseven.spaces.core.ConnectedApps
 
 /**
- * The Work option that lets TenSeven Calendar, Tasks and Notes connect to their own Work copies, set by TenSeven
- * Spaces as the profile owner. It starts allowed (the owner's choice) and is switched on the options screen inside
- * Work. Each app must still ask for the connection, and the user approves it once in Android Settings.
+ * The Work option that lets apps in Work connect to their own copies on the personal side, set by TenSeven Spaces
+ * as the profile owner. It starts allowed (the owner's choice) and is switched on the options screen inside Work.
+ * Each app must still ask for the connection, and the user approves each one in Android Settings.
  */
 class CrossProfileAccess(
     private val dpm: DevicePolicyManager,
     private val admin: ComponentName,
+    private val inWork: () -> Set<String>,
 ) {
-    fun connectedBlocked(): Boolean =
-        ConnectedApps.leavesOut(dpm.getCrossProfilePackages(admin), ConnectedApps.PACKAGES)
+    fun connectedBlocked(): Boolean = ConnectedApps.isBlocked(dpm.getCrossProfilePackages(admin))
 
     fun setConnectedBlocked(block: Boolean) {
-        val now = dpm.getCrossProfilePackages(admin)
-        dpm.setCrossProfilePackages(admin, ConnectedApps.changeList(now, ConnectedApps.PACKAGES, block))
+        dpm.setCrossProfilePackages(admin, if (block) emptySet() else ConnectedApps.allowedList(inWork()))
+    }
+
+    /** While allowed, adds the apps put in Work since the list was last set. */
+    fun refresh() {
+        if (!connectedBlocked()) setConnectedBlocked(false)
     }
 }

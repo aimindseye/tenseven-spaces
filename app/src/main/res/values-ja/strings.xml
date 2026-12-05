@@ -18,7 +18,7 @@
     <string name="option_copy">仕事用アプリから個人用アプリへのコピー</string>
     <string name="option_share">個人用アプリから仕事用アプリへの共有</string>
     <string name="option_screenshots">仕事用アプリのスクリーンショット</string>
-    <string name="option_connected">Calendar・Tasks・Notes を仕事用と連携</string>
+    <string name="option_connected">仕事用アプリを個人用と連携</string>
     <string name="allowed">許可</string>
     <string name="blocked">ブロック</string>
     <string name="work_lock">仕事用ロック</string>

@@ -75,16 +75,14 @@ class WorkSpaceTest {
     }
 
     @Test
-    fun connectedAppsListKeepsOtherApps() {
-        val ours = setOf("a", "b")
-        assertTrue(ConnectedApps.leavesOut(emptySet(), ours))
-        assertTrue(ConnectedApps.leavesOut(setOf("a"), ours))
-        assertFalse(ConnectedApps.leavesOut(setOf("a", "b", "c"), ours))
-        assertTrue(ConnectedApps.leavesOut(null, ours))
-        assertEquals(setOf("c", "a", "b"), ConnectedApps.changeList(setOf("c"), ours, block = false))
-        assertEquals(setOf("c"), ConnectedApps.changeList(setOf("a", "c"), ours, block = true))
-        assertEquals(ours, ConnectedApps.changeList(null, ours, block = false))
-        assertTrue("io.github.aimindseye.tenseven.calendar" in ConnectedApps.PACKAGES)
+    fun connectedAppsMeansEveryWorkAppWithTenSevensOwnAlwaysIn() {
+        val list = ConnectedApps.allowedList(setOf("com.slack"))
+        assertTrue("com.slack" in list)
+        assertTrue(list.containsAll(ConnectedApps.TENSEVEN))
+        assertFalse(ConnectedApps.isBlocked(list))
+        assertTrue(ConnectedApps.isBlocked(emptySet()))
+        assertTrue(ConnectedApps.isBlocked(null))
+        assertTrue(ConnectedApps.isBlocked(setOf("com.slack")))
     }
 
     @Test

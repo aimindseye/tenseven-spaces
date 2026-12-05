@@ -1,28 +1,22 @@
 package io.github.aimindseye.tenseven.spaces.core
 
-/** The TenSeven apps the Work space lets connect to their own copies, and Android's list for it, without Android. */
+/**
+ * Which apps the Work space lets connect to their own copies on the personal side (Android's connected work and
+ * personal apps), without Android. Allowed means every app in Work, TenSeven Calendar, Tasks and Notes always among
+ * them; each app must still ask for it (INTERACT_ACROSS_PROFILES), and the user approves each one in Settings.
+ */
 object ConnectedApps {
-    /**
-     * The apps that may connect to their own copy across the two sides while [WorkOption.CONNECTED_APPS] is
-     * allowed. Each app must also ask for it (INTERACT_ACROSS_PROFILES), and the user approves it once in Settings.
-     */
-    val PACKAGES: Set<String> =
+    /** TenSeven's own apps, listed even before they are added to Work, so they work as soon as they are. */
+    val TENSEVEN: Set<String> =
         setOf(
             "io.github.aimindseye.tenseven.calendar",
             "io.github.aimindseye.tenseven.tasks",
             "io.github.aimindseye.tenseven.notes",
         )
 
-    /** True when [allowed] (Android's connected-apps list; null when none was set) leaves out one of [ours]. */
-    fun leavesOut(
-        allowed: Set<String>?,
-        ours: Set<String>,
-    ): Boolean = allowed == null || !allowed.containsAll(ours)
+    /** Android's list while the option is allowed: TenSeven's apps and every app in Work. */
+    fun allowedList(inWork: Set<String>): Set<String> = TENSEVEN + inWork
 
-    /** Android's list after [ours] is let in or taken out; apps someone else let in stay as they are. */
-    fun changeList(
-        allowed: Set<String>?,
-        ours: Set<String>,
-        block: Boolean,
-    ): Set<String> = if (block) allowed.orEmpty() - ours else allowed.orEmpty() + ours
+    /** True when Android's list (null when none was set) does not include TenSeven's apps: the option is off. */
+    fun isBlocked(allowed: Set<String>?): Boolean = allowed == null || !allowed.containsAll(TENSEVEN)
 }

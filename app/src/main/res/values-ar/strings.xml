@@ -18,7 +18,7 @@
     <string name="option_copy">النسخ من تطبيقات العمل إلى التطبيقات الشخصية</string>
     <string name="option_share">المشاركة من التطبيقات الشخصية إلى تطبيقات العمل</string>
     <string name="option_screenshots">لقطات شاشة تطبيقات العمل</string>
-    <string name="option_connected">ربط Calendar وTasks وNotes بالعمل</string>
+    <string name="option_connected">ربط تطبيقات العمل بالشخصي</string>
     <string name="allowed">مسموح</string>
     <string name="blocked">محظور</string>
     <string name="work_lock">قفل العمل</string>

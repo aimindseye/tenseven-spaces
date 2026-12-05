@@ -18,7 +18,7 @@
     <string name="option_copy">Копирование из рабочих приложений в личные</string>
     <string name="option_share">Отправка из личных приложений в рабочие</string>
     <string name="option_screenshots">Снимки экрана рабочих приложений</string>
-    <string name="option_connected">Calendar, Tasks и Notes связаны с рабочим профилем</string>
+    <string name="option_connected">Рабочие приложения связаны с личными</string>
     <string name="allowed">Разрешено</string>
     <string name="blocked">Запрещено</string>
     <string name="work_lock">Блокировка рабочих приложений</string>

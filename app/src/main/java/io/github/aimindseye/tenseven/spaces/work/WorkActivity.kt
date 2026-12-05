@@ -39,7 +39,7 @@ class WorkActivity : ComponentActivity() {
     private lateinit var dpm: DevicePolicyManager
     private val admin by lazy { SpacesAdminReceiver.component(this) }
     private val apps by lazy { WorkApps(this) }
-    private val crossProfile by lazy { CrossProfileAccess(dpm, admin) }
+    private val crossProfile by lazy { CrossProfileAccess(dpm, admin, apps::inWorkPackages) }
     private val ui = WorkUi()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -113,6 +113,7 @@ class WorkActivity : ComponentActivity() {
                 ui.adding = false
                 ui.outcomes = outcomes
                 ui.page = WorkPage.Added
+                runCatching { crossProfile.refresh() }
                 refresh()
             }
         }.start()

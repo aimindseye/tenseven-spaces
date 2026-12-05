@@ -15,10 +15,10 @@ those powers small and in the owner's hands:
 - **No policy is set without the owner.** When the Work space is made, the app names it, turns on Play Store and
   Gmail there once, hides the other apps Android put there (each can be added back), and enables the profile. Nothing else: the copy, share and
   screenshot options all start as Allowed and change only by a key press or tap on the options screen inside Work.
-  At the owner's request it also lets TenSeven Calendar, Tasks and Notes connect to their own Work copies
-  (`setCrossProfilePackages`, Android's connected work and personal apps), an option inside Work that starts as
-  Allowed. Each app must still ask, and the user approves it once in Android Settings; other apps already on that list
-  are left as they are.
+  At the owner's request it also lets apps in Work connect to their own personal copies (`setCrossProfilePackages`,
+  Android's connected work and personal apps): every app in Work plus TenSeven Calendar, Tasks and Notes, kept up to
+  date as apps are added. It is an option inside Work that starts as Allowed. Each app must still ask, and the user
+  approves each one in Android Settings > Connected work & personal apps.
   It sets no network, logging, VPN, certificate, app-restriction or monitoring policy, and it never reads work data.
 - **Nothing crosses from the personal side.** No cross-profile intent filters are set (and any an earlier version
   set are cleared). The personal copy only opens the Work copy's launcher screen, as the launcher does; adding apps,

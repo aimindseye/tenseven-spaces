@@ -20,8 +20,8 @@ enum class WorkOption(
     SCREENSHOTS("option_screenshots"),
 
     /**
-     * TenSeven Calendar, Tasks and Notes connected to their own copies in Work (Android's connected work and personal
-     * apps), so the personal copy can show Work items too, and share them with TenSeven Cosgrove.
+     * Apps in Work connected to their own personal copies (Android's connected work and personal apps), such as
+     * TenSeven Calendar, Tasks and Notes showing Work items on the personal side and sharing them with Cosgrove.
      */
     CONNECTED_APPS("option_connected"),
 }

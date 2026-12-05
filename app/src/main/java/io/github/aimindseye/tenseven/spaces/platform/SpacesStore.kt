@@ -28,7 +28,7 @@ class SpacesStore(
         get() = preferences.getBoolean(KEY_EXTRAS_HIDDEN, false)
         set(value) = preferences.edit().putBoolean(KEY_EXTRAS_HIDDEN, value).apply()
 
-    /** Inside the Work space: true once TenSeven Calendar, Tasks and Notes were allowed to connect to Work. */
+    /** Inside the Work space: true once the apps in Work were first allowed to connect to their personal copies. */
     var crossProfileOn: Boolean
         get() = preferences.getBoolean(KEY_CROSS_PROFILE_ON, false)
         set(value) = preferences.edit().putBoolean(KEY_CROSS_PROFILE_ON, value).apply()

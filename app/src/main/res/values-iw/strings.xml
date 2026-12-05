@@ -18,7 +18,7 @@
     <string name="option_copy">העתקה מאפליקציות עבודה לאפליקציות אישיות</string>
     <string name="option_share">שיתוף מאפליקציות אישיות לאפליקציות עבודה</string>
     <string name="option_screenshots">צילומי מסך של אפליקציות עבודה</string>
-    <string name="option_connected">Calendar, Tasks ו-Notes מחוברות לעבודה</string>
+    <string name="option_connected">אפליקציות עבודה מחוברות לאישי</string>
     <string name="allowed">מותר</string>
     <string name="blocked">חסום</string>
     <string name="work_lock">נעילת עבודה</string>
