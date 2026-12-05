@@ -18,6 +18,7 @@
     <string name="option_copy">Copiar de apps de trabajo a apps personales</string>
     <string name="option_share">Compartir de apps personales a apps de trabajo</string>
     <string name="option_screenshots">Capturas de pantalla de apps de trabajo</string>
+    <string name="option_connected">Apps de trabajo conectadas con las personales</string>
     <string name="allowed">Permitido</string>
     <string name="blocked">Bloqueado</string>
     <string name="work_lock">Bloqueo del trabajo</string>

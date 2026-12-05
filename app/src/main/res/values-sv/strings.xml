@@ -18,6 +18,7 @@
     <string name="option_copy">Kopiera från arbetsappar till privata appar</string>
     <string name="option_share">Dela från privata appar till arbetsappar</string>
     <string name="option_screenshots">Skärmbilder av arbetsappar</string>
+    <string name="option_connected">Arbetsappar kopplade till privata</string>
     <string name="allowed">Tillåtet</string>
     <string name="blocked">Blockerat</string>
     <string name="work_lock">Arbetslås</string>

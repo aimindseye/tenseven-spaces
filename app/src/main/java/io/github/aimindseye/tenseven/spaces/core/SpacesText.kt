@@ -33,6 +33,7 @@ object SpacesText {
             "option_copy" to "Copy from work apps into personal apps",
             "option_share" to "Share from personal apps into work apps",
             "option_screenshots" to "Screenshots of work apps",
+            "option_connected" to "Work apps connected to personal",
             "allowed" to "Allowed",
             "blocked" to "Blocked",
             "work_lock" to "Work lock",

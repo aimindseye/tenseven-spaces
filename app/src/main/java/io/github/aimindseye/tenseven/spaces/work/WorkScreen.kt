@@ -13,7 +13,7 @@ import io.github.aimindseye.tenseven.spaces.ui.Status
 enum class WorkPage { Home, Add, Added, Remove }
 
 /** A row of the Work copy's home screen, in order. */
-enum class WorkRow { AddApps, CopyOut, ShareIn, Screenshots, WorkLock }
+enum class WorkRow { AddApps, CopyOut, ShareIn, Screenshots, Connected, WorkLock }
 
 /** The option a [WorkRow] switches, if it is one. */
 val WorkRow.option: WorkOption?
@@ -22,6 +22,7 @@ val WorkRow.option: WorkOption?
             WorkRow.CopyOut -> WorkOption.COPY_OUT
             WorkRow.ShareIn -> WorkOption.SHARE_IN
             WorkRow.Screenshots -> WorkOption.SCREENSHOTS
+            WorkRow.Connected -> WorkOption.CONNECTED_APPS
             WorkRow.AddApps, WorkRow.WorkLock -> null
         }
 

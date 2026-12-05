@@ -28,11 +28,17 @@ class SpacesStore(
         get() = preferences.getBoolean(KEY_EXTRAS_HIDDEN, false)
         set(value) = preferences.edit().putBoolean(KEY_EXTRAS_HIDDEN, value).apply()
 
+    /** Inside the Work space: true once the apps in Work were first allowed to connect to their personal copies. */
+    var crossProfileOn: Boolean
+        get() = preferences.getBoolean(KEY_CROSS_PROFILE_ON, false)
+        set(value) = preferences.edit().putBoolean(KEY_CROSS_PROFILE_ON, value).apply()
+
     private companion object {
         const val NAME = "spaces"
         const val KEY_APPEARANCE = "appearance"
         const val KEY_SETUP_DONE = "setup_done"
         const val KEY_DEFAULT_APPS_ON = "default_apps_on"
         const val KEY_EXTRAS_HIDDEN = "extras_hidden"
+        const val KEY_CROSS_PROFILE_ON = "cross_profile_on"
     }
 }

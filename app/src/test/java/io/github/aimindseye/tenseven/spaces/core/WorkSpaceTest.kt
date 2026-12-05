@@ -71,7 +71,18 @@ class WorkSpaceTest {
         WorkOption.entries.forEach { assertTrue(it.key, it.key in SpacesText.EN) }
         assertEquals("allowed", WorkSpace.optionValueKey(blocked = false))
         assertEquals("blocked", WorkSpace.optionValueKey(blocked = true))
-        assertEquals(3, WorkOption.entries.size)
+        assertEquals(4, WorkOption.entries.size)
+    }
+
+    @Test
+    fun connectedAppsMeansEveryWorkAppWithTenSevensOwnAlwaysIn() {
+        val list = ConnectedApps.allowedList(setOf("com.slack"))
+        assertTrue("com.slack" in list)
+        assertTrue(list.containsAll(ConnectedApps.TENSEVEN))
+        assertFalse(ConnectedApps.isBlocked(list))
+        assertTrue(ConnectedApps.isBlocked(emptySet()))
+        assertTrue(ConnectedApps.isBlocked(null))
+        assertTrue(ConnectedApps.isBlocked(setOf("com.slack")))
     }
 
     @Test

@@ -18,6 +18,7 @@
     <string name="option_copy">업무 앱에서 개인 앱으로 복사</string>
     <string name="option_share">개인 앱에서 업무 앱으로 공유</string>
     <string name="option_screenshots">업무 앱 스크린샷</string>
+    <string name="option_connected">업무 앱을 개인 앱과 연결</string>
     <string name="allowed">허용</string>
     <string name="blocked">차단</string>
     <string name="work_lock">업무용 잠금</string>
