@@ -65,4 +65,8 @@
     <string name="added_body">Ze staan in je app-lijst met het koffertje.</string>
     <string name="add_more">Meer toevoegen</string>
     <string name="done">Klaar</string>
+    <string name="personal_list_failed">Je persoonlijke apps konden niet worden opgehaald, dus alleen de apps van de telefoon worden getoond.</string>
+    <string name="crash_title">TenSeven Spaces is de vorige keer onverwacht gestopt.</string>
+    <string name="crash_copy">Crashrapport kopiëren</string>
+    <string name="crash_copied">Crashrapport gekopieerd. Plak het om het te versturen.</string>
 </resources>

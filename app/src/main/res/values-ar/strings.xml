@@ -65,4 +65,8 @@
     <string name="added_body">تجدها في قائمة تطبيقاتك مع شارة الحقيبة.</string>
     <string name="add_more">إضافة المزيد</string>
     <string name="done">تم</string>
+    <string name="personal_list_failed">تعذّر عرض تطبيقاتك الشخصية، لذا تظهر تطبيقات الهاتف فقط.</string>
+    <string name="crash_title">أُغلق TenSeven Spaces بشكل غير متوقع في المرة الأخيرة.</string>
+    <string name="crash_copy">نسخ تقرير العطل</string>
+    <string name="crash_copied">نُسخ التقرير. الصقه لإرساله.</string>
 </resources>

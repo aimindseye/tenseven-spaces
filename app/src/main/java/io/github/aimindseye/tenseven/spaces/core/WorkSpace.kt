@@ -26,10 +26,11 @@ enum class WorkOption(
     CONNECTED_APPS("option_connected"),
 }
 
-/** An app the user can add to the Work space. */
+/** An app the user can add to the Work space; [fromPlay] when the personal copy came from the Play Store. */
 data class AppChoice(
     val packageName: String,
     val label: String,
+    val fromPlay: Boolean = false,
 )
 
 /** What adding [app] to the Work space came to. */

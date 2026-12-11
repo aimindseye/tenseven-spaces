@@ -65,4 +65,8 @@
     <string name="added_body">Они в списке приложений со значком портфеля.</string>
     <string name="add_more">Добавить ещё</string>
     <string name="done">Готово</string>
+    <string name="personal_list_failed">Не удалось получить список личных приложений, поэтому показаны только приложения телефона.</string>
+    <string name="crash_title">В прошлый раз TenSeven Spaces неожиданно закрылся.</string>
+    <string name="crash_copy">Скопировать отчёт о сбое</string>
+    <string name="crash_copied">Отчёт скопирован. Вставьте его, чтобы отправить.</string>
 </resources>

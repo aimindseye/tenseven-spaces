@@ -65,4 +65,8 @@
     <string name="added_body">它们在应用列表中，带有公文包标志。</string>
     <string name="add_more">继续添加</string>
     <string name="done">完成</string>
+    <string name="personal_list_failed">无法列出你的个人应用，因此只显示手机自带的应用。</string>
+    <string name="crash_title">TenSeven Spaces 上次意外关闭。</string>
+    <string name="crash_copy">复制崩溃报告</string>
+    <string name="crash_copied">已复制崩溃报告。粘贴即可发送。</string>
 </resources>

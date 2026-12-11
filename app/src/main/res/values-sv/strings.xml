@@ -65,4 +65,8 @@
     <string name="added_body">De finns i applistan med portföljen.</string>
     <string name="add_more">Lägg till fler</string>
     <string name="done">Klar</string>
+    <string name="personal_list_failed">Dina privata appar kunde inte listas, så bara telefonens egna appar visas.</string>
+    <string name="crash_title">TenSeven Spaces stängdes oväntat förra gången.</string>
+    <string name="crash_copy">Kopiera kraschrapporten</string>
+    <string name="crash_copied">Kraschrapporten kopierades. Klistra in den för att skicka den.</string>
 </resources>

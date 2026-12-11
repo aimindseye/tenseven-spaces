@@ -38,6 +38,7 @@ fun WorkHomeScreen(
             WorkBadge(t("inside_work"))
             PageHeader(t("work_space"))
             ui.status?.let { StatusLine(it.text, failure = it.failure) }
+            CrashNotice(ui.crashed, actions::copyCrash)
         },
         bottom = {
             KeyHint(t("work_hint"))

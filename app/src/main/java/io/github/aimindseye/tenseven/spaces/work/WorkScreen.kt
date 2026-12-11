@@ -31,6 +31,9 @@ class WorkUi {
     var page by mutableStateOf(WorkPage.Home)
     var selected by mutableIntStateOf(0)
     var status by mutableStateOf<Status?>(null)
+
+    /** True when a crash was recorded and its report can be copied. */
+    var crashed by mutableStateOf(false)
     var inWork by mutableIntStateOf(0)
     var blocked by mutableStateOf<Map<WorkOption, Boolean>>(emptyMap())
 
@@ -45,6 +48,8 @@ class WorkUi {
 
 /** The Work copy's requests, answered by WorkActivity. */
 interface WorkActions {
+    fun copyCrash()
+
     fun open(row: WorkRow)
 
     fun tick(app: AppChoice)

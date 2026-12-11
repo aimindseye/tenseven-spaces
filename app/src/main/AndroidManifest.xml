@@ -51,6 +51,20 @@
             android:excludeFromRecents="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode" />
 
+        <!-- On the personal side only, with no screen: answers the Work copy's request for the personal apps (Add work
+             apps), reached through the forwarding the Work copy sets up. It answers only TenSeven Spaces itself. -->
+        <activity
+            android:name=".personal.PersonalAppsActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="io.github.aimindseye.tenseven.spaces.action.LIST_APPS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Android's managed-profile setup asks which mode to use, then hands over the new profile. Only the
              system (BIND_DEVICE_ADMIN) can start these. -->
         <activity

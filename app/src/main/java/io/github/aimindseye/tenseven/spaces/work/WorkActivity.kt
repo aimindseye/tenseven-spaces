@@ -11,16 +11,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import io.github.aimindseye.tenseven.spaces.admin.CrossProfileAccess
 import io.github.aimindseye.tenseven.spaces.admin.SpacesAdminReceiver
 import io.github.aimindseye.tenseven.spaces.admin.WorkProfileSetup
 import io.github.aimindseye.tenseven.spaces.core.AddOutcome
 import io.github.aimindseye.tenseven.spaces.core.AppChoice
+import io.github.aimindseye.tenseven.spaces.core.PersonalAnswer
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkOption
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
+import io.github.aimindseye.tenseven.spaces.platform.CrashLog
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
 import io.github.aimindseye.tenseven.spaces.platform.WorkApps
+import io.github.aimindseye.tenseven.spaces.platform.copyCrashReport
 import io.github.aimindseye.tenseven.spaces.ui.AddAppsScreen
 import io.github.aimindseye.tenseven.spaces.ui.AddedScreen
 import io.github.aimindseye.tenseven.spaces.ui.ConfirmScreen
@@ -74,6 +78,7 @@ class WorkActivity : ComponentActivity() {
     }
 
     private fun refresh() {
+        ui.crashed = CrashLog(this).last != null
         ui.blocked = WorkOption.entries.associateWith(::isBlocked)
         ui.inWork = apps.inWorkCount()
     }
@@ -85,16 +90,62 @@ class WorkActivity : ComponentActivity() {
         refresh()
     }
 
-    /** Lists the apps that can be added, off the main thread: reading every app's name takes a moment. */
+    /**
+     * Lists the apps that can be added: the phone's own apps Work can see (hidden or turned off here), and the
+     * personal apps, which only the personal side can see, so it is asked for them through Android's forwarding.
+     */
     private fun showAdd() {
         ui.page = WorkPage.Add
         ui.selected = 0
         ui.ticked = emptySet()
         ui.apps = null
+        ui.status = null
+        localApps = null
+        personalApps = null
         Thread {
-            val found = apps.addable()
-            runOnUiThread { ui.apps = found }
+            val found = runCatching { apps.addable() }.onFailure { Log.w(TAG, "Could not list Work's apps", it) }
+            runOnUiThread {
+                localApps = found.getOrDefault(emptyList())
+                showList()
+            }
         }.start()
+        try {
+            askPersonalSide.launch(Intent(PersonalAnswer.ACTION_LIST_APPS))
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "The personal side is not reachable", e)
+            personalAnswered(null)
+        }
+    }
+
+    private val askPersonalSide =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            personalAnswered(result.data?.takeIf { result.resultCode == RESULT_OK })
+        }
+
+    private var localApps: List<AppChoice>? = null
+    private var personalApps: List<AppChoice>? = null
+
+    private fun personalAnswered(answer: Intent?) {
+        val listed =
+            PersonalAnswer.read(
+                answer?.getStringArrayListExtra(PersonalAnswer.EXTRA_PACKAGES),
+                answer?.getStringArrayListExtra(PersonalAnswer.EXTRA_LABELS),
+                answer?.getBooleanArrayExtra(PersonalAnswer.EXTRA_FROM_PLAY),
+            )
+        Log.i(TAG, "Personal apps listed: ${listed.size}")
+        if (listed.isEmpty()) ui.status = Status(t("personal_list_failed"), failure = true)
+        personalApps = listed
+        showList()
+    }
+
+    /** Once both lists are in: one row per app not in Work yet, the personal entry first (it knows Play). */
+    private fun showList() {
+        val local = localApps ?: return
+        val personal = personalApps ?: return
+        val inWork = runCatching { apps.inWorkPackages() }.getOrDefault(emptySet())
+        val list = WorkSpace.addable(personal + local, packageName, inWork)
+        list.forEachIndexed { i, app -> Log.d(TAG, "Add list $i ${app.packageName}") }
+        ui.apps = list
     }
 
     private fun tick(app: AppChoice) {
@@ -108,7 +159,15 @@ class WorkActivity : ComponentActivity() {
         if (chosen.isEmpty() || ui.adding) return
         ui.adding = true
         Thread {
-            val outcomes = chosen.map { AddOutcome(it, WorkProfileSetup.turnOn(dpm, admin, it.packageName)) }
+            val outcomes =
+                chosen.map { app ->
+                    val added =
+                        runCatching { WorkProfileSetup.turnOn(dpm, admin, app.packageName) }
+                            .onFailure { Log.w(TAG, "Could not add ${app.packageName}", it) }
+                            .getOrDefault(false)
+                    Log.i(TAG, "Added ${app.packageName}: $added")
+                    AddOutcome(app, added)
+                }
             runOnUiThread {
                 ui.adding = false
                 ui.outcomes = outcomes
@@ -265,6 +324,11 @@ class WorkActivity : ComponentActivity() {
         }
 
         override fun remove() = this@WorkActivity.remove()
+
+        override fun copyCrash() {
+            if (copyCrashReport(this@WorkActivity)) ui.status = Status(t("crash_copied"))
+            ui.crashed = false
+        }
     }
 
     companion object {

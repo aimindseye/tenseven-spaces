@@ -65,4 +65,8 @@
     <string name="added_body">Elles sont dans votre liste d\'applis avec la mallette.</string>
     <string name="add_more">Ajouter d\'autres</string>
     <string name="done">OK</string>
+    <string name="personal_list_failed">Vos applis personnelles n\'ont pas pu être listées : seules celles du téléphone sont affichées.</string>
+    <string name="crash_title">TenSeven Spaces s\'est fermé de façon inattendue la dernière fois.</string>
+    <string name="crash_copy">Copier le rapport de plantage</string>
+    <string name="crash_copied">Rapport copié. Collez-le pour l\'envoyer.</string>
 </resources>

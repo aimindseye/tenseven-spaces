@@ -17,8 +17,10 @@ import io.github.aimindseye.tenseven.spaces.core.SetupStep
 import io.github.aimindseye.tenseven.spaces.core.SpaceState
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
+import io.github.aimindseye.tenseven.spaces.platform.CrashLog
 import io.github.aimindseye.tenseven.spaces.platform.PersonalSide
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
+import io.github.aimindseye.tenseven.spaces.platform.copyCrashReport
 import io.github.aimindseye.tenseven.spaces.ui.HomeRow
 import io.github.aimindseye.tenseven.spaces.ui.HomeScreen
 import io.github.aimindseye.tenseven.spaces.ui.SetupScreen
@@ -83,6 +85,7 @@ class MainActivity : ComponentActivity() {
 
     private fun refresh() {
         ui.space = side.state()
+        ui.crashed = CrashLog(this).last != null
         ui.selected = WorkSpace.move(ui.selected, 0, ui.homeRows.size)
         // Android's setup has finished making the Work space: carry on.
         if (ui.step == SetupStep.Make && hasWorkSpace()) next()
@@ -213,6 +216,11 @@ class MainActivity : ComponentActivity() {
         override fun setupAgain() {
             ui.status = null
             ui.step = SetupFlow.first(hasWorkSpace())
+        }
+
+        override fun copyCrash() {
+            if (copyCrashReport(this@MainActivity)) ui.status = Status(t("crash_copied"))
+            ui.crashed = false
         }
     }
 }

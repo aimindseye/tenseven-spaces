@@ -124,4 +124,23 @@ class WorkSpaceTest {
         )
         assertTrue(WorkSpace.extrasToHide(setOf(own, "com.android.vending"), own).isEmpty())
     }
+
+    @Test
+    fun thePersonalSidesAnswerIsCheckedBeforeItIsShown() {
+        val apps =
+            PersonalAnswer.read(
+                arrayListOf("io.github.aimindseye.tenseven.terminal", "not a package", "com.slack"),
+                arrayListOf(" TenSeven Terminal ", "x", " "),
+                booleanArrayOf(false, false, true),
+            )
+        assertEquals(
+            listOf(
+                AppChoice("io.github.aimindseye.tenseven.terminal", "TenSeven Terminal", fromPlay = false),
+                AppChoice("com.slack", "com.slack", fromPlay = true),
+            ),
+            apps,
+        )
+        assertTrue(PersonalAnswer.read(arrayListOf("com.slack"), arrayListOf(), booleanArrayOf(true)).isEmpty())
+        assertTrue(PersonalAnswer.read(null, null, null).isEmpty())
+    }
 }

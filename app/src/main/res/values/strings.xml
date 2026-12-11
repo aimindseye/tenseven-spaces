@@ -69,4 +69,8 @@
     <string name="added_body">They are in your app list with the briefcase badge.</string>
     <string name="add_more">Add more</string>
     <string name="done">Done</string>
+    <string name="personal_list_failed">Your personal apps could not be listed, so only the phone\'s own apps are shown.</string>
+    <string name="crash_title">TenSeven Spaces closed unexpectedly last time.</string>
+    <string name="crash_copy">Copy the crash report</string>
+    <string name="crash_copied">Crash report copied. Paste it to send it.</string>
 </resources>

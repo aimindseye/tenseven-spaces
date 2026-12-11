@@ -27,6 +27,9 @@ class SpacesUi {
     var selected by mutableIntStateOf(0)
     var status by mutableStateOf<Status?>(null)
 
+    /** True when a crash was recorded and its report can be copied. */
+    var crashed by mutableStateOf(false)
+
     /** The home screen's rows: the two that open the Work space only while it is on, then the two looks. */
     val homeRows: List<HomeRow>
         get() =
@@ -51,4 +54,6 @@ interface SpacesActions {
     fun choose(appearance: Appearance)
 
     fun setupAgain()
+
+    fun copyCrash()
 }

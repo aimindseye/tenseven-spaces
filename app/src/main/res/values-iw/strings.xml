@@ -65,4 +65,8 @@
     <string name="added_body">הן ברשימת האפליקציות עם סמל התיק.</string>
     <string name="add_more">הוספת עוד</string>
     <string name="done">סיום</string>
+    <string name="personal_list_failed">לא ניתן היה להציג את האפליקציות האישיות, ולכן מוצגות רק האפליקציות של הטלפון.</string>
+    <string name="crash_title">TenSeven Spaces נסגר באופן בלתי צפוי בפעם הקודמת.</string>
+    <string name="crash_copy">העתקת דוח הקריסה</string>
+    <string name="crash_copied">הדוח הועתק. הדביקו אותו כדי לשלוח.</string>
 </resources>
