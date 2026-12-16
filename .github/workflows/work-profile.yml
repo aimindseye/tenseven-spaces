@@ -96,7 +96,10 @@ jobs:
           adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' || true
           adb logcat -d > /tmp/list.log
           grep -E 'TenSevenSpaces|IntentForwarder|AndroidRuntime|CrossProfile' /tmp/list.log || true
-          adb shell dumpsys package | grep -iE -B1 -A6 'CrossProfileIntentFilter|cross-profile' | head -60 || true
+          echo '== resolve as Work:'
+          adb shell cmd package resolve-activity --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS -c android.intent.category.DEFAULT || true
+          adb shell dumpsys package | grep -niE 'cross|forward' | head -40 || true
+          adb logcat -d | grep -iE 'IntentForwarder|CrossProfile' | head -20 || true
 
           grep -q 'Personal apps listed: [1-9]' /tmp/list.log || { echo "::error::The personal side did not answer"; exit 1; }
           index="$(grep -oE "Add list [0-9]+ $other\$" /tmp/list.log | tr -d '\r' | grep -oE '[0-9]+' | head -1 || true)"
