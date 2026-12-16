@@ -95,7 +95,7 @@ object WorkProfileSetup {
         admin: ComponentName,
     ) {
         val filter = IntentFilter(PersonalAnswer.ACTION_LIST_APPS).apply { addCategory(Intent.CATEGORY_DEFAULT) }
-        dpm.addCrossProfileIntentFilter(admin, filter, DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT)
+        dpm.addCrossProfileIntentFilter(admin, filter, DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED)
         Log.i(TAG, "Work copy now asks the personal side for its apps")
     }
 
