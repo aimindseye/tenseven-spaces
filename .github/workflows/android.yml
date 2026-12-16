@@ -74,8 +74,9 @@ jobs:
           test -n "$apk"
           badging="$("$aapt2" dump badging "$apk")"
           grep -q "package: name='io.github.aimindseye.tenseven.spaces'" <<< "$badging"
-          # The only permission allowed is the one AndroidX adds for its own unexported receivers.
-          extra="$(grep "uses-permission: name=" <<< "$badging" | grep -v "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" || true)"
+          # Allowed: the install permission for copying a picked app into Work (Android confirms each install), and the
+          # one AndroidX adds for its own unexported receivers.
+          extra="$(grep "uses-permission: name=" <<< "$badging" | grep -v -e "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" -e "'android.permission.REQUEST_INSTALL_PACKAGES'" || true)"
           if [[ -n "$extra" ]]; then
             echo "::error::The release APK requests a permission; TenSeven Spaces may not (see SECURITY.md): $extra"; exit 1
           fi
@@ -83,7 +84,7 @@ jobs:
             echo "::error::The release APK is debuggable."; exit 1
           fi
           bash tools/verify-release-apks.sh --ci-unsigned "$apk"
-          echo "Release manifest OK: no permissions; not debuggable."
+          echo "Release manifest OK: only the install permission; not debuggable."
       - name: Kover line coverage (baseline, no threshold)
         run: |
           python3 - <<'PY'

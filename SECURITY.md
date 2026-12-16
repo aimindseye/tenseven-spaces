@@ -8,8 +8,14 @@ TenSeven Spaces makes and owns a work profile, so inside that profile it holds p
 those powers small and in the owner's hands:
 
 - **No outside manager.** The Work space's profile owner is this app on this phone. There is no server, no account,
-  no remote command channel and no analytics. The app requests **no permissions** (no network, contacts, storage,
-  SMS, call, location or accessibility); CI fails if the release APK requests any.
+  no remote command channel and no analytics. The app requests **one permission**, `REQUEST_INSTALL_PACKAGES`, used
+  only inside Work to copy an app the user picked there from its files on the phone, when the app is not on the
+  Play Store (Play Store apps open on the work Play Store instead). Android shows its own confirm screen for every
+  such install. No network, contacts, storage, SMS, call, location or accessibility; CI fails if the release APK
+  requests any other permission.
+- **Its own copy only.** The Work copy lists the personal side's apps by asking the personal copy through one
+  forwarded intent (`LIST_APPS`); the personal copy answers only when the caller is its own package, and the Work copy
+  checks every name and path in the answer before showing it.
 - **One admin policy.** `device_admin.xml` lists only `wipe-data`. For a profile owner, `wipeData` removes the Work
   space and its data and nothing on the personal side. `tests/run.sh` fails if another policy is added.
 - **No policy is set without the owner.** When the Work space is made, the app names it, turns on Play Store and

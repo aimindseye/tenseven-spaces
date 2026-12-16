@@ -62,7 +62,13 @@
     <string name="added_title">仕事用に追加しました</string>
     <string name="added_one">追加済み</string>
     <string name="not_added">追加できませんでした</string>
+    <string name="on_play">タップして仕事用 Play ストアからインストール</string>
+    <string name="copy_wait">Android に表示されるインストールを確認してください</string>
     <string name="added_body">ブリーフケースのバッジ付きでアプリ一覧にあります。</string>
     <string name="add_more">さらに追加</string>
     <string name="done">完了</string>
+    <string name="personal_list_failed">個人用アプリを一覧にできなかったため、端末のアプリだけを表示しています。</string>
+    <string name="crash_title">前回 TenSeven Spaces が予期せず終了しました。</string>
+    <string name="crash_copy">クラッシュレポートをコピー</string>
+    <string name="crash_copied">レポートをコピーしました。貼り付けて送信してください。</string>
 </resources>

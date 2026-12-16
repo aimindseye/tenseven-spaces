@@ -8,7 +8,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Platform: Android 14+](https://img.shields.io/badge/Platform-Android_14+-167C80.svg)](#status)
 [![Device: Unihertz Titan 2](https://img.shields.io/badge/Device-Unihertz_Titan_2-555.svg)](#status)
-[![Permissions: none](https://img.shields.io/badge/Permissions-none-555.svg)](SECURITY.md)
+[![Permissions: install only](https://img.shields.io/badge/Permissions-install%20only-555.svg)](SECURITY.md)
 
 <img src="docs/images/icon-preview.png" alt="TenSeven Spaces icon" width="264">
 
@@ -33,9 +33,11 @@ against `SHA256SUMS`.
   mail, calendars and notifications then stay apart. The other apps Android puts in a new work profile (Contacts,
   Files and the like) are hidden, not removed: add them back from Add work apps.
 - **Add apps you already have** to Work, several at once: tick them, then add. Calendar and other work apps are
-  suggested first. Each gets its own copy with its own data. Install anything else from the work Play Store.
+  suggested first. Each gets its own copy with its own data. The list shows your personal apps too (such as TenSeven
+  Terminal): a Play Store app opens on the work Play Store so it keeps updating; any other app is copied in, and
+  Android asks you to confirm the install.
 - **Two icons.** The personal TenSeven Spaces runs setup and opens the Work space. The one with the briefcase is the
-  Work copy: adding apps, the Work space options and removing it are there. The personal side sends nothing across;
+  Work copy: adding apps, the Work space options and removing it are there. The personal side sends only its list of apps, and only to its own Work copy;
   it opens the Work copy the way the launcher does.
 - **Work space options**, inside Work: block copying from work apps into personal ones, sharing into work apps, or
   screenshots of work apps (all Allowed until you change them), and set a **Work lock**, a separate PIN for work apps.
@@ -71,8 +73,9 @@ adding Calendar, each option (including Work apps connected to personal, with Te
 Settings), the Work lock, pausing from quick settings, and removing the Work space.
 
 - `minSdk` 34 (Android 14, like the other TenSeven apps); built for and targeting Android 16.
-- Permissions: **none**. As the Work space's profile owner it asks only for the `wipe-data` admin policy, which for a
-  profile owner removes the Work space and nothing else.
+- Permissions: only `REQUEST_INSTALL_PACKAGES`, to copy a picked app into Work when it is not on the Play Store
+  (Android confirms each install). As the Work space's profile owner it asks only for the `wipe-data` admin policy,
+  which for a profile owner removes the Work space and nothing else.
 - 18 translations: Arabic, Chinese (simplified), Dutch, French, German, Greek, Hebrew, Hindi, Italian, Japanese,
   Korean, Polish, Portuguese, Russian, Spanish, Swedish, Turkish and Urdu.
 
@@ -97,8 +100,8 @@ release: Android refuses to update an app signed with a different one.
 
 | Workflow | What it runs |
 |---|---|
-| Android | Unit tests, debug and release builds, Android Lint, detekt, ktlint, Kover; checks the release APK requests no permission and is not debuggable |
-| Checks | `tests/run.sh`: shellcheck, XML, no tracked keys, no permissions, only the wipe-data admin policy, no backup |
+| Android | Unit tests, debug and release builds, Android Lint, detekt, ktlint, Kover; checks the release APK requests only the install permission and is not debuggable |
+| Checks | `tests/run.sh`: shellcheck, XML, no tracked keys, only the install permission, only the wipe-data admin policy, no backup |
 | CodeQL | Kotlin security-and-quality queries, on pull requests and weekly |
 | Security | Gitleaks over the history (blocking) and a MobSF source scan (recorded) |
 | SonarCloud | Quality gate with Kover coverage and the Lint report (needs the `SONAR_TOKEN` secret) |

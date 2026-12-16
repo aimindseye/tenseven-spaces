@@ -62,7 +62,13 @@
     <string name="added_title">Προστέθηκαν στην Εργασία</string>
     <string name="added_one">Προστέθηκε</string>
     <string name="not_added">Δεν ήταν δυνατή η προσθήκη</string>
+    <string name="on_play">Πατήστε για εγκατάσταση από το Play Store εργασίας</string>
+    <string name="copy_wait">Επιβεβαιώστε την εγκατάσταση που εμφανίζει το Android</string>
     <string name="added_body">Είναι στη λίστα εφαρμογών με τον χαρτοφύλακα.</string>
     <string name="add_more">Προσθήκη κι άλλων</string>
     <string name="done">Τέλος</string>
+    <string name="personal_list_failed">Δεν ήταν δυνατή η λίστα των προσωπικών σας εφαρμογών, οπότε εμφανίζονται μόνο οι εφαρμογές του τηλεφώνου.</string>
+    <string name="crash_title">Το TenSeven Spaces έκλεισε απροσδόκητα την τελευταία φορά.</string>
+    <string name="crash_copy">Αντιγραφή αναφοράς σφάλματος</string>
+    <string name="crash_copied">Η αναφορά αντιγράφηκε. Επικολλήστε την για να τη στείλετε.</string>
 </resources>

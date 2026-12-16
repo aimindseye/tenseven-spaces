@@ -62,7 +62,13 @@
     <string name="added_title">Adicionadas ao Trabalho</string>
     <string name="added_one">Adicionada</string>
     <string name="not_added">Não foi possível adicionar</string>
+    <string name="on_play">Toque para instalar a partir da Play Store de trabalho</string>
+    <string name="copy_wait">Confirme a instalação que o Android mostra</string>
     <string name="added_body">Estão na sua lista de apps com a pasta.</string>
     <string name="add_more">Adicionar mais</string>
     <string name="done">Concluído</string>
+    <string name="personal_list_failed">Não foi possível listar as suas apps pessoais, por isso só são mostradas as do telemóvel.</string>
+    <string name="crash_title">O TenSeven Spaces fechou inesperadamente da última vez.</string>
+    <string name="crash_copy">Copiar o relatório de falha</string>
+    <string name="crash_copied">Relatório copiado. Cole-o para o enviar.</string>
 </resources>

@@ -62,7 +62,13 @@
     <string name="added_title">کام میں شامل کی گئیں</string>
     <string name="added_one">شامل ہو گئی</string>
     <string name="not_added">شامل نہیں ہو سکی</string>
+    <string name="on_play">کام کے Play Store سے انسٹال کرنے کے لیے تھپتھپائیں</string>
+    <string name="copy_wait">Android جو انسٹال دکھائے اس کی تصدیق کریں</string>
     <string name="added_body">یہ بریف کیس بیج کے ساتھ آپ کی ایپ فہرست میں ہیں۔</string>
     <string name="add_more">مزید شامل کریں</string>
     <string name="done">ہو گیا</string>
+    <string name="personal_list_failed">آپ کی ذاتی ایپس کی فہرست نہیں مل سکی، اس لیے صرف فون کی اپنی ایپس دکھائی گئی ہیں۔</string>
+    <string name="crash_title">پچھلی بار TenSeven Spaces اچانک بند ہو گیا۔</string>
+    <string name="crash_copy">کریش رپورٹ کاپی کریں</string>
+    <string name="crash_copied">رپورٹ کاپی ہو گئی۔ بھیجنے کے لیے اسے پیسٹ کریں۔</string>
 </resources>

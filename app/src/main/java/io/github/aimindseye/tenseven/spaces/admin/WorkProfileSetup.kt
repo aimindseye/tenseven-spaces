@@ -3,11 +3,15 @@ package io.github.aimindseye.tenseven.spaces.admin
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.util.Log
 import io.github.aimindseye.tenseven.spaces.MainActivity
+import io.github.aimindseye.tenseven.spaces.core.PersonalAnswer
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
+import io.github.aimindseye.tenseven.spaces.personal.PersonalAppsActivity
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
 import io.github.aimindseye.tenseven.spaces.platform.WorkApps
 
@@ -31,8 +35,12 @@ object WorkProfileSetup {
         val admin = SpacesAdminReceiver.component(context)
         try {
             dpm.setProfileName(admin, t("work"))
-            // Earlier versions forwarded requests from the personal side and hid this copy's icon; undo both.
+            // Earlier versions forwarded requests from the personal side and hid this copy's icon; undo both, then
+            // set the one request this copy sends across.
             dpm.clearCrossProfileIntentFilters(admin)
+            askPersonalForApps(dpm, admin)
+            // Android sends the request across only when nothing in Work answers it, so this copy must not.
+            setEnabled(context, PersonalAppsActivity::class.java, false)
             setEnabled(context, MainActivity::class.java, true)
             val store = SpacesStore(context)
             if (!store.defaultAppsOn) {
@@ -68,6 +76,22 @@ object WorkProfileSetup {
         WorkSpace.extrasToHide(WorkApps(context).inWorkPackages(), context.packageName).forEach { pkg ->
             if (!dpm.setApplicationHidden(admin, pkg, true)) Log.w(TAG, "Could not hide $pkg in the Work space")
         }
+    }
+
+    /**
+     * Lets this copy ask the personal side for its apps (Add work apps): the one request Work may send across,
+     * answered only to TenSeven Spaces itself (PersonalAppsActivity).
+     */
+    private fun askPersonalForApps(
+        dpm: DevicePolicyManager,
+        admin: ComponentName,
+    ) {
+        val filter = IntentFilter(PersonalAnswer.ACTION_LIST_APPS).apply { addCategory(Intent.CATEGORY_DEFAULT) }
+        // The flag names read backwards: PARENT_CAN_ACCESS_MANAGED lets the personal side's screens answer a request
+        // sent from Work (Android saves it as a Work -> personal filter). MANAGED_CAN_ACCESS_PARENT is the opposite
+        // direction and leaves the request with nowhere to go in Work.
+        dpm.addCrossProfileIntentFilter(admin, filter, DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED)
+        Log.i(TAG, "Work copy now asks the personal side for its apps")
     }
 
     private fun setEnabled(

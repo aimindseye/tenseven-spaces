@@ -88,9 +88,16 @@ object SpacesText {
             "added_title" to "Added to Work",
             "added_one" to "Added",
             "not_added" to "Could not be added",
+            "on_play" to "Tap to install from the work Play Store",
+            "copy_wait" to "Confirm the install Android shows",
             "added_body" to "They are in your app list with the briefcase badge.",
             "add_more" to "Add more",
             "done" to "Done",
+            "personal_list_failed" to
+                "Your personal apps could not be listed, so only the phone's own apps are shown.",
+            "crash_title" to "TenSeven Spaces closed unexpectedly last time.",
+            "crash_copy" to "Copy the crash report",
+            "crash_copied" to "Crash report copied. Paste it to send it.",
         )
 
     val t = AppTexts(EN)

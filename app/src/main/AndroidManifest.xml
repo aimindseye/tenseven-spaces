@@ -2,11 +2,16 @@
 <!-- TenSeven Spaces: a Work space (an Android work profile) that the user owns, with no outside manager (MDM).
      The personal side's copy makes the Work space with Android's own managed-profile setup; the copy inside the Work
      space is its profile owner and has its own screens for adding apps and its options (all Allowed until the user
-     changes them there). Nothing is forwarded between the two.
-     No permissions: no network, no contacts, no storage. Never backed up. -->
+     changes them there). The only thing the Work copy asks the personal side is its list of apps, and only its own
+     copy may ask (see PersonalAppsActivity).
+     One permission: REQUEST_INSTALL_PACKAGES, so the Work copy can copy an app that is not on the Play Store into
+     Work; Android asks the user to confirm each install. No network, no contacts, no storage. Never backed up. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.software.managed_users" android:required="true" />
+
+    <!-- Copying a phone app the user picked into Work; Android shows its own confirm screen each time. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
     <queries>
@@ -51,6 +56,20 @@
             android:excludeFromRecents="true"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode" />
 
+        <!-- On the personal side only, with no screen: answers the Work copy's request for the personal apps (Add work
+             apps), reached through the forwarding the Work copy sets up. It answers only TenSeven Spaces itself. -->
+        <activity
+            android:name=".personal.PersonalAppsActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="io.github.aimindseye.tenseven.spaces.action.LIST_APPS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Android's managed-profile setup asks which mode to use, then hands over the new profile. Only the
              system (BIND_DEVICE_ADMIN) can start these. -->
         <activity
@@ -87,6 +106,11 @@
         </receiver>
 
         <!-- After an update, inside the Work space: finishes its setup again, bringing an older Work space up to date. -->
+        <!-- Android's installer reports a copy into Work here, through the app's own PendingIntent. -->
+        <receiver
+            android:name=".platform.CopyResultReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".admin.UpdatedReceiver"
             android:exported="false">

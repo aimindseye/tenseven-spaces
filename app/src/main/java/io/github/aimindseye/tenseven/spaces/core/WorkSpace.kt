@@ -26,16 +26,37 @@ enum class WorkOption(
     CONNECTED_APPS("option_connected"),
 }
 
-/** An app the user can add to the Work space. */
+/**
+ * An app the user can add to the Work space; [fromPlay] when the personal copy came from the Play Store, and [apks]
+ * its files on the phone, for copying one that did not.
+ */
 data class AppChoice(
     val packageName: String,
     val label: String,
+    val fromPlay: Boolean = false,
+    val apks: List<String> = emptyList(),
 )
+
+/** Where adding an app stands, with the line the Added screen shows under it. */
+enum class AddResult(
+    val key: String,
+) {
+    /** In Work now: a phone app turned on or shown, or a copy the user confirmed. */
+    Added("added_one"),
+
+    /** From the Play Store: installed from the work Play Store, which a tap opens on the app's page. */
+    OnPlay("on_play"),
+
+    /** Being copied into Work: Android asks the user to confirm the install. */
+    Confirming("copy_wait"),
+
+    Failed("not_added"),
+}
 
 /** What adding [app] to the Work space came to. */
 data class AddOutcome(
     val app: AppChoice,
-    val added: Boolean,
+    val result: AddResult,
 )
 
 /** What TenSeven Spaces does with the Work space, without Android, so it can be tested. */
@@ -104,6 +125,21 @@ object WorkSpace {
         inWork: Set<String>,
         ownPackage: String,
     ): Set<String> = inWork - DEFAULT_WORK_APPS.toSet() - ownPackage
+
+    /**
+     * How an app gets into Work once turning it on (a phone app, hidden or turned off here) did not work: from the
+     * work Play Store when the personal copy came from there, so it keeps updating, else copied from its files.
+     */
+    fun route(
+        app: AppChoice,
+        turnedOn: Boolean,
+    ): AddResult =
+        when {
+            turnedOn -> AddResult.Added
+            app.fromPlay -> AddResult.OnPlay
+            app.apks.isNotEmpty() -> AddResult.Confirming
+            else -> AddResult.Failed
+        }
 
     /** Whether [packageName] is one of the [SUGGESTED_WORK_APPS], shown under their own heading. */
     fun isSuggested(packageName: String): Boolean = packageName in SUGGESTED_WORK_APPS

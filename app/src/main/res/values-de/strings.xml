@@ -62,7 +62,13 @@
     <string name="added_title">Zum Arbeitsbereich hinzugefügt</string>
     <string name="added_one">Hinzugefügt</string>
     <string name="not_added">Konnte nicht hinzugefügt werden</string>
+    <string name="on_play">Tippen, um es im Play Store für die Arbeit zu installieren</string>
+    <string name="copy_wait">Bestätigen Sie die Installation, die Android anzeigt</string>
     <string name="added_body">Sie stehen in Ihrer App-Liste mit dem Aktentaschen-Symbol.</string>
     <string name="add_more">Weitere hinzufügen</string>
     <string name="done">Fertig</string>
+    <string name="personal_list_failed">Ihre privaten Apps konnten nicht aufgelistet werden, daher werden nur die Apps des Telefons angezeigt.</string>
+    <string name="crash_title">TenSeven Spaces wurde beim letzten Mal unerwartet beendet.</string>
+    <string name="crash_copy">Absturzbericht kopieren</string>
+    <string name="crash_copied">Absturzbericht kopiert. Fügen Sie ihn ein, um ihn zu senden.</string>
 </resources>

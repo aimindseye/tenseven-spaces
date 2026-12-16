@@ -62,7 +62,13 @@
     <string name="added_title">Ajoutées à Travail</string>
     <string name="added_one">Ajoutée</string>
     <string name="not_added">N\'a pas pu être ajoutée</string>
+    <string name="on_play">Touchez pour l\'installer depuis le Play Store professionnel</string>
+    <string name="copy_wait">Confirmez l\'installation affichée par Android</string>
     <string name="added_body">Elles sont dans votre liste d\'applis avec la mallette.</string>
     <string name="add_more">Ajouter d\'autres</string>
     <string name="done">OK</string>
+    <string name="personal_list_failed">Vos applis personnelles n\'ont pas pu être listées : seules celles du téléphone sont affichées.</string>
+    <string name="crash_title">TenSeven Spaces s\'est fermé de façon inattendue la dernière fois.</string>
+    <string name="crash_copy">Copier le rapport de plantage</string>
+    <string name="crash_copied">Rapport copié. Collez-le pour l\'envoyer.</string>
 </resources>

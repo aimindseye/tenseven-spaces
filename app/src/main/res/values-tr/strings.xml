@@ -62,7 +62,13 @@
     <string name="added_title">İş\'e eklendi</string>
     <string name="added_one">Eklendi</string>
     <string name="not_added">Eklenemedi</string>
+    <string name="on_play">İş Play Store\'dan yüklemek için dokunun</string>
+    <string name="copy_wait">Android\'in gösterdiği yüklemeyi onaylayın</string>
     <string name="added_body">Evrak çantası rozetiyle uygulama listenizdeler.</string>
     <string name="add_more">Daha fazla ekle</string>
     <string name="done">Bitti</string>
+    <string name="personal_list_failed">Kişisel uygulamalarınız listelenemedi, bu yüzden yalnızca telefonun kendi uygulamaları gösteriliyor.</string>
+    <string name="crash_title">TenSeven Spaces geçen sefer beklenmedik şekilde kapandı.</string>
+    <string name="crash_copy">Çökme raporunu kopyala</string>
+    <string name="crash_copied">Rapor kopyalandı. Göndermek için yapıştırın.</string>
 </resources>

@@ -62,7 +62,13 @@
     <string name="added_title">Добавлено в «Работу»</string>
     <string name="added_one">Добавлено</string>
     <string name="not_added">Не удалось добавить</string>
+    <string name="on_play">Нажмите, чтобы установить из рабочего Play Маркета</string>
+    <string name="copy_wait">Подтвердите установку, которую покажет Android</string>
     <string name="added_body">Они в списке приложений со значком портфеля.</string>
     <string name="add_more">Добавить ещё</string>
     <string name="done">Готово</string>
+    <string name="personal_list_failed">Не удалось получить список личных приложений, поэтому показаны только приложения телефона.</string>
+    <string name="crash_title">В прошлый раз TenSeven Spaces неожиданно закрылся.</string>
+    <string name="crash_copy">Скопировать отчёт о сбое</string>
+    <string name="crash_copied">Отчёт скопирован. Вставьте его, чтобы отправить.</string>
 </resources>

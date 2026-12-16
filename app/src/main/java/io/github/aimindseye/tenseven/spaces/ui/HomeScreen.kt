@@ -30,6 +30,7 @@ fun HomeScreen(
             PageHeader(t("work_space"))
             BodyText(t(WorkSpace.detailKey(ui.space)), muted = ui.space == SpaceState.NotAllowed)
             ui.status?.let { StatusLine(it.text, failure = it.failure) }
+            CrashNotice(ui.crashed, actions::copyCrash)
             if (ui.space == SpaceState.None) ActionButton(t("make"), onClick = actions::make)
         },
         bottom = {

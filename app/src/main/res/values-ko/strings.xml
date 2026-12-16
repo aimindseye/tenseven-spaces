@@ -62,7 +62,13 @@
     <string name="added_title">업무에 추가됨</string>
     <string name="added_one">추가됨</string>
     <string name="not_added">추가할 수 없음</string>
+    <string name="on_play">탭하여 업무용 Play 스토어에서 설치</string>
+    <string name="copy_wait">Android에 표시되는 설치를 확인하세요</string>
     <string name="added_body">서류 가방 배지와 함께 앱 목록에 있습니다.</string>
     <string name="add_more">더 추가</string>
     <string name="done">완료</string>
+    <string name="personal_list_failed">개인 앱 목록을 가져오지 못해 휴대전화 기본 앱만 표시합니다.</string>
+    <string name="crash_title">지난번에 TenSeven Spaces가 예기치 않게 종료되었습니다.</string>
+    <string name="crash_copy">오류 보고서 복사</string>
+    <string name="crash_copied">보고서를 복사했습니다. 붙여넣어 보내세요.</string>
 </resources>

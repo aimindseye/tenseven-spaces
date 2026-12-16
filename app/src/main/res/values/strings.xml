@@ -66,7 +66,13 @@
     <string name="added_title">Added to Work</string>
     <string name="added_one">Added</string>
     <string name="not_added">Could not be added</string>
+    <string name="on_play">Tap to install from the work Play Store</string>
+    <string name="copy_wait">Confirm the install Android shows</string>
     <string name="added_body">They are in your app list with the briefcase badge.</string>
     <string name="add_more">Add more</string>
     <string name="done">Done</string>
+    <string name="personal_list_failed">Your personal apps could not be listed, so only the phone\'s own apps are shown.</string>
+    <string name="crash_title">TenSeven Spaces closed unexpectedly last time.</string>
+    <string name="crash_copy">Copy the crash report</string>
+    <string name="crash_copied">Crash report copied. Paste it to send it.</string>
 </resources>

@@ -124,4 +124,55 @@ class WorkSpaceTest {
         )
         assertTrue(WorkSpace.extrasToHide(setOf(own, "com.android.vending"), own).isEmpty())
     }
+
+    @Test
+    fun thePersonalSidesAnswerIsCheckedBeforeItIsShown() {
+        val apps =
+            PersonalAnswer.read(
+                arrayListOf("io.github.aimindseye.tenseven.terminal", "not a package", "com.slack"),
+                arrayListOf(" TenSeven Terminal ", "x", " "),
+                booleanArrayOf(false, false, true),
+                arrayListOf("/data/app/t/base.apk\n/data/app/t/split_x.apk\n../etc/passwd", "", ""),
+            )
+        assertEquals(
+            listOf(
+                AppChoice(
+                    "io.github.aimindseye.tenseven.terminal",
+                    "TenSeven Terminal",
+                    fromPlay = false,
+                    apks = listOf("/data/app/t/base.apk", "/data/app/t/split_x.apk"),
+                ),
+                AppChoice("com.slack", "com.slack", fromPlay = true),
+            ),
+            apps,
+        )
+        assertTrue(
+            PersonalAnswer
+                .read(
+                    arrayListOf("com.slack"),
+                    arrayListOf(),
+                    booleanArrayOf(true),
+                    arrayListOf(""),
+                ).isEmpty(),
+        )
+        assertTrue(PersonalAnswer.read(null, null, null, null).isEmpty())
+    }
+
+    @Test
+    fun anAppGetsIntoWorkTheBestWayItCan() {
+        val play = AppChoice("com.slack", "Slack", fromPlay = true, apks = listOf("/data/app/s/base.apk"))
+        val file =
+            AppChoice("io.github.aimindseye.tenseven.terminal", "Terminal", apks = listOf("/data/app/t/base.apk"))
+        val none = AppChoice("com.example", "Example")
+        assertEquals(AddResult.Added, WorkSpace.route(play, turnedOn = true))
+        assertEquals(AddResult.OnPlay, WorkSpace.route(play, turnedOn = false))
+        assertEquals(AddResult.Confirming, WorkSpace.route(file, turnedOn = false))
+        assertEquals(AddResult.Failed, WorkSpace.route(none, turnedOn = false))
+    }
+
+    @Test
+    fun apkPathsAreJoinedOnePerLine() {
+        assertEquals("/a/base.apk\n/a/split.apk", PersonalAnswer.joinApks(listOf("/a/base.apk", "/a/split.apk")))
+        assertEquals("", PersonalAnswer.joinApks(emptyList()))
+    }
 }
