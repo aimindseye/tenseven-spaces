@@ -31,7 +31,7 @@ class CrashLog(
         val report =
             "TenSeven Spaces $version · Android ${Build.VERSION.RELEASE} · ${Build.MODEL} · " +
                 (if (inWork) "Work" else "personal") + "\n" + trace.take(MAX_REPORT)
-        preferences.edit().putString(KEY_REPORT, report).commit()
+        preferences.edit().putString(KEY_REPORT, report).commit() // NOSONAR: written now, the process is about to end
     }
 
     /** Catches any crash in this process, records it, then lets Android end the app as before. */

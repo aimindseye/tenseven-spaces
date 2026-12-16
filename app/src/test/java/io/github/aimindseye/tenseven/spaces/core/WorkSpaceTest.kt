@@ -169,4 +169,10 @@ class WorkSpaceTest {
         assertEquals(AddResult.Confirming, WorkSpace.route(file, turnedOn = false))
         assertEquals(AddResult.Failed, WorkSpace.route(none, turnedOn = false))
     }
+
+    @Test
+    fun apkPathsAreJoinedOnePerLine() {
+        assertEquals("/a/base.apk\n/a/split.apk", PersonalAnswer.joinApks(listOf("/a/base.apk", "/a/split.apk")))
+        assertEquals("", PersonalAnswer.joinApks(emptyList()))
+    }
 }

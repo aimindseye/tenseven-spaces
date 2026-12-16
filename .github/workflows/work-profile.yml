@@ -75,7 +75,7 @@ jobs:
           adb install -r -t "$apk"
 
           # A personal-only app, as TenSeven Terminal is on the phone: the F-Droid client.
-          curl -fsSL --retry 3 -o /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
+          curl -fsSL --proto '=https' --tlsv1.2 --retry 3 -o /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
           adb install --user 0 /tmp/fdroid.apk
           other=org.fdroid.fdroid
 
