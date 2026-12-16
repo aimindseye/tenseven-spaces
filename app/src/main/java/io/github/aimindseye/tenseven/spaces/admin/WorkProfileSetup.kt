@@ -11,6 +11,7 @@ import io.github.aimindseye.tenseven.spaces.MainActivity
 import io.github.aimindseye.tenseven.spaces.core.PersonalAnswer
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
+import io.github.aimindseye.tenseven.spaces.personal.PersonalAppsActivity
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
 import io.github.aimindseye.tenseven.spaces.platform.WorkApps
 
@@ -38,6 +39,8 @@ object WorkProfileSetup {
             // set the one request this copy sends across.
             dpm.clearCrossProfileIntentFilters(admin)
             askPersonalForApps(dpm, admin)
+            // Android sends the request across only when nothing in Work answers it, so this copy must not.
+            setEnabled(context, PersonalAppsActivity::class.java, false)
             setEnabled(context, MainActivity::class.java, true)
             val store = SpacesStore(context)
             if (!store.defaultAppsOn) {
