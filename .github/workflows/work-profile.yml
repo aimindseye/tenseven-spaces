@@ -99,8 +99,8 @@ jobs:
           echo '== resolve as Work:'
           adb shell cmd package resolve-activity --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS -c android.intent.category.DEFAULT || true
           adb shell dumpsys package > /tmp/dumpsys-package.txt || true
-          adb root > /dev/null 2>&1 || true; sleep 3
-          echo '== restrictions as written'; adb shell 'cat /data/system/users/10/package-restrictions.xml' | strings -n 4 | grep -iE -B6 -A4 'action.LIST_APPS' | head -40; echo '== owners'; adb shell 'cat /data/system/users/10/package-restrictions.xml' | strings -n 4 | grep -A1 -E '^ownerPackage' | grep -v '^--' | sort | uniq -c | head || true; adb shell 'ls -la /data/system/users/10/ /data/system/users/0/' | head -30 || true
+          adb root > /dev/null 2>&1 || true; sleep 15
+          for u in 0 10; do echo "user $u: $(adb shell "cat /data/system/users/$u/package-restrictions.xml" | strings | grep -c LIST_APPS || true)"; done
           adb shell cmd package query-activities --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS 2>&1 | head -5 || true
           grep -iE 'PackageManager|DevicePolicy|CrossProfile|ForwardIntent' /tmp/list.log | head -30 || true
           grep -n -B8 -A4 'ForwardIntentTo' /tmp/dumpsys-package.txt | head -120 || true
