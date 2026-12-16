@@ -62,6 +62,8 @@
     <string name="added_title">Dodano do Pracy</string>
     <string name="added_one">Dodano</string>
     <string name="not_added">Nie udało się dodać</string>
+    <string name="on_play">Kliknij, aby zainstalować ze służbowego Sklepu Play</string>
+    <string name="copy_wait">Potwierdź instalację, którą pokazuje Android</string>
     <string name="added_body">Są na liście aplikacji z teczką.</string>
     <string name="add_more">Dodaj więcej</string>
     <string name="done">Gotowe</string>

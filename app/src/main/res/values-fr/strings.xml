@@ -62,6 +62,8 @@
     <string name="added_title">Ajoutées à Travail</string>
     <string name="added_one">Ajoutée</string>
     <string name="not_added">N\'a pas pu être ajoutée</string>
+    <string name="on_play">Touchez pour l\'installer depuis le Play Store professionnel</string>
+    <string name="copy_wait">Confirmez l\'installation affichée par Android</string>
     <string name="added_body">Elles sont dans votre liste d\'applis avec la mallette.</string>
     <string name="add_more">Ajouter d\'autres</string>
     <string name="done">OK</string>

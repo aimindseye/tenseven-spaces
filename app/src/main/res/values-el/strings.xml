@@ -62,6 +62,8 @@
     <string name="added_title">Προστέθηκαν στην Εργασία</string>
     <string name="added_one">Προστέθηκε</string>
     <string name="not_added">Δεν ήταν δυνατή η προσθήκη</string>
+    <string name="on_play">Πατήστε για εγκατάσταση από το Play Store εργασίας</string>
+    <string name="copy_wait">Επιβεβαιώστε την εγκατάσταση που εμφανίζει το Android</string>
     <string name="added_body">Είναι στη λίστα εφαρμογών με τον χαρτοφύλακα.</string>
     <string name="add_more">Προσθήκη κι άλλων</string>
     <string name="done">Τέλος</string>

@@ -66,6 +66,8 @@
     <string name="added_title">Added to Work</string>
     <string name="added_one">Added</string>
     <string name="not_added">Could not be added</string>
+    <string name="on_play">Tap to install from the work Play Store</string>
+    <string name="copy_wait">Confirm the install Android shows</string>
     <string name="added_body">They are in your app list with the briefcase badge.</string>
     <string name="add_more">Add more</string>
     <string name="done">Done</string>

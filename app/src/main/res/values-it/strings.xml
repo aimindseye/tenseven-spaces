@@ -62,6 +62,8 @@
     <string name="added_title">Aggiunte a Lavoro</string>
     <string name="added_one">Aggiunta</string>
     <string name="not_added">Impossibile aggiungerla</string>
+    <string name="on_play">Tocca per installarla dal Play Store di lavoro</string>
+    <string name="copy_wait">Conferma l\'installazione mostrata da Android</string>
     <string name="added_body">Sono nell\'elenco delle app con la valigetta.</string>
     <string name="add_more">Aggiungi altre</string>
     <string name="done">Fatto</string>

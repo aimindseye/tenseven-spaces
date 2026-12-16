@@ -62,6 +62,8 @@
     <string name="added_title">仕事用に追加しました</string>
     <string name="added_one">追加済み</string>
     <string name="not_added">追加できませんでした</string>
+    <string name="on_play">タップして仕事用 Play ストアからインストール</string>
+    <string name="copy_wait">Android に表示されるインストールを確認してください</string>
     <string name="added_body">ブリーフケースのバッジ付きでアプリ一覧にあります。</string>
     <string name="add_more">さらに追加</string>
     <string name="done">完了</string>

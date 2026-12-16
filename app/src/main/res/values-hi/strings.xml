@@ -62,6 +62,8 @@
     <string name="added_title">कार्य में जोड़े गए</string>
     <string name="added_one">जोड़ा गया</string>
     <string name="not_added">नहीं जोड़ा जा सका</string>
+    <string name="on_play">कार्य Play Store से इंस्टॉल करने के लिए टैप करें</string>
+    <string name="copy_wait">Android जो इंस्टॉल दिखाए, उसकी पुष्टि करें</string>
     <string name="added_body">ये ब्रीफ़केस बैज के साथ आपकी ऐप सूची में हैं।</string>
     <string name="add_more">और जोड़ें</string>
     <string name="done">हो गया</string>

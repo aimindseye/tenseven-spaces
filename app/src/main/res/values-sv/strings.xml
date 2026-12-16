@@ -62,6 +62,8 @@
     <string name="added_title">Tillagda i Arbete</string>
     <string name="added_one">Tillagd</string>
     <string name="not_added">Kunde inte läggas till</string>
+    <string name="on_play">Tryck för att installera från jobbets Play Butik</string>
+    <string name="copy_wait">Bekräfta installationen som Android visar</string>
     <string name="added_body">De finns i applistan med portföljen.</string>
     <string name="add_more">Lägg till fler</string>
     <string name="done">Klar</string>

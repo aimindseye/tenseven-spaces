@@ -125,8 +125,8 @@ fun AddedScreen(
         items(ui.outcomes) { outcome ->
             ListRow(
                 outcome.app.label,
-                subtitle = t(if (outcome.added) "added_one" else "not_added"),
-                onClick = {},
+                subtitle = t(outcome.result.key),
+                onClick = { actions.openOutcome(outcome) },
             )
         }
     }

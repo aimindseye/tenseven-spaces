@@ -5,7 +5,7 @@ import android.content.pm.LauncherApps
 import android.os.Process
 import io.github.aimindseye.tenseven.spaces.core.AppChoice
 
-/** On the personal side: its launchable apps, each with whether it came from the Play Store. */
+/** On the personal side: its launchable apps, each with whether it came from the Play Store, and its files. */
 class PersonalApps(
     private val context: Context,
 ) {
@@ -13,10 +13,14 @@ class PersonalApps(
         val launcher = context.getSystemService(LauncherApps::class.java)
         return launcher
             .getActivityList(null, Process.myUserHandle())
-            .map { it.componentName.packageName to it.label.toString() }
-            .filter { (pkg, _) -> pkg != context.packageName }
-            .distinctBy { it.first }
-            .map { (pkg, label) -> AppChoice(pkg, label, fromPlay = installedByPlay(pkg)) }
+            .filter { it.componentName.packageName != context.packageName }
+            .distinctBy { it.componentName.packageName }
+            .map { info ->
+                val pkg = info.componentName.packageName
+                val app = info.applicationInfo
+                val files = listOfNotNull(app.sourceDir) + app.splitSourceDirs.orEmpty()
+                AppChoice(pkg, info.label.toString(), fromPlay = installedByPlay(pkg), apks = files)
+            }
     }
 
     private fun installedByPlay(pkg: String): Boolean =

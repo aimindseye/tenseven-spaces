@@ -112,6 +112,10 @@ jobs:
           adb logcat -d > /tmp/add.log
           grep -E 'TenSevenSpaces|PackageInstaller|AndroidRuntime' /tmp/add.log || true
           echo "== in Work after: $(adb shell pm list packages --user "$work" "$other" | tr -d '\r')"
+          # Not on the Play Store, so it is copied in: Android then asks the user (the confirm screen above).
+          if ! grep -Eq "Added $other: (Added|Confirming)" /tmp/add.log; then
+            echo "::error::$other was not added or copied into Work"; exit 1
+          fi
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

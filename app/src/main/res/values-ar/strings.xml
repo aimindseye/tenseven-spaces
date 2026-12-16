@@ -62,6 +62,8 @@
     <string name="added_title">أُضيفت إلى العمل</string>
     <string name="added_one">أُضيف</string>
     <string name="not_added">تعذّرت الإضافة</string>
+    <string name="on_play">انقر للتثبيت من متجر Play للعمل</string>
+    <string name="copy_wait">أكّد التثبيت الذي يعرضه Android</string>
     <string name="added_body">تجدها في قائمة تطبيقاتك مع شارة الحقيبة.</string>
     <string name="add_more">إضافة المزيد</string>
     <string name="done">تم</string>

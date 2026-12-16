@@ -62,6 +62,8 @@
     <string name="added_title">Toegevoegd aan Werk</string>
     <string name="added_one">Toegevoegd</string>
     <string name="not_added">Kon niet worden toegevoegd</string>
+    <string name="on_play">Tik om te installeren via de werk-Play Store</string>
+    <string name="copy_wait">Bevestig de installatie die Android toont</string>
     <string name="added_body">Ze staan in je app-lijst met het koffertje.</string>
     <string name="add_more">Meer toevoegen</string>
     <string name="done">Klaar</string>

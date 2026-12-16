@@ -62,6 +62,8 @@
     <string name="added_title">Adicionadas ao Trabalho</string>
     <string name="added_one">Adicionada</string>
     <string name="not_added">Não foi possível adicionar</string>
+    <string name="on_play">Toque para instalar a partir da Play Store de trabalho</string>
+    <string name="copy_wait">Confirme a instalação que o Android mostra</string>
     <string name="added_body">Estão na sua lista de apps com a pasta.</string>
     <string name="add_more">Adicionar mais</string>
     <string name="done">Concluído</string>

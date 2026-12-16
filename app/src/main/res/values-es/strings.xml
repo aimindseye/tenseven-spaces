@@ -62,6 +62,8 @@
     <string name="added_title">Añadidas a Trabajo</string>
     <string name="added_one">Añadida</string>
     <string name="not_added">No se pudo añadir</string>
+    <string name="on_play">Toca para instalarla desde Play Store del trabajo</string>
+    <string name="copy_wait">Confirma la instalación que muestra Android</string>
     <string name="added_body">Están en tu lista de apps con el maletín.</string>
     <string name="add_more">Añadir más</string>
     <string name="done">Hecho</string>

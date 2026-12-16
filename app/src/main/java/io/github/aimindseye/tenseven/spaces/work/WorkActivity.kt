@@ -16,11 +16,14 @@ import io.github.aimindseye.tenseven.spaces.admin.CrossProfileAccess
 import io.github.aimindseye.tenseven.spaces.admin.SpacesAdminReceiver
 import io.github.aimindseye.tenseven.spaces.admin.WorkProfileSetup
 import io.github.aimindseye.tenseven.spaces.core.AddOutcome
+import io.github.aimindseye.tenseven.spaces.core.AddResult
 import io.github.aimindseye.tenseven.spaces.core.AppChoice
 import io.github.aimindseye.tenseven.spaces.core.PersonalAnswer
 import io.github.aimindseye.tenseven.spaces.core.SpacesText.t
 import io.github.aimindseye.tenseven.spaces.core.WorkOption
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
+import io.github.aimindseye.tenseven.spaces.platform.AppCopier
+import io.github.aimindseye.tenseven.spaces.platform.Copies
 import io.github.aimindseye.tenseven.spaces.platform.CrashLog
 import io.github.aimindseye.tenseven.spaces.platform.SpacesStore
 import io.github.aimindseye.tenseven.spaces.platform.WorkApps
@@ -44,6 +47,7 @@ class WorkActivity : ComponentActivity() {
     private val admin by lazy { SpacesAdminReceiver.component(this) }
     private val apps by lazy { WorkApps(this) }
     private val crossProfile by lazy { CrossProfileAccess(dpm, admin, apps::inWorkPackages) }
+    private val copier by lazy { AppCopier(this) }
     private val ui = WorkUi()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,6 +82,7 @@ class WorkActivity : ComponentActivity() {
     }
 
     private fun refresh() {
+        updateCopies()
         ui.crashed = CrashLog(this).last != null
         ui.blocked = WorkOption.entries.associateWith(::isBlocked)
         ui.inWork = apps.inWorkCount()
@@ -131,6 +136,7 @@ class WorkActivity : ComponentActivity() {
                 answer?.getStringArrayListExtra(PersonalAnswer.EXTRA_PACKAGES),
                 answer?.getStringArrayListExtra(PersonalAnswer.EXTRA_LABELS),
                 answer?.getBooleanArrayExtra(PersonalAnswer.EXTRA_FROM_PLAY),
+                answer?.getStringArrayListExtra(PersonalAnswer.EXTRA_APKS),
             )
         Log.i(TAG, "Personal apps listed: ${listed.size}")
         if (listed.isEmpty()) ui.status = Status(t("personal_list_failed"), failure = true)
@@ -159,15 +165,7 @@ class WorkActivity : ComponentActivity() {
         if (chosen.isEmpty() || ui.adding) return
         ui.adding = true
         Thread {
-            val outcomes =
-                chosen.map { app ->
-                    val added =
-                        runCatching { WorkProfileSetup.turnOn(dpm, admin, app.packageName) }
-                            .onFailure { Log.w(TAG, "Could not add ${app.packageName}", it) }
-                            .getOrDefault(false)
-                    Log.i(TAG, "Added ${app.packageName}: $added")
-                    AddOutcome(app, added)
-                }
+            val outcomes = chosen.map(::addOne)
             runOnUiThread {
                 ui.adding = false
                 ui.outcomes = outcomes
@@ -176,6 +174,48 @@ class WorkActivity : ComponentActivity() {
                 refresh()
             }
         }.start()
+    }
+
+    /** Turns [app] on in Work, else opens it on the work Play Store or starts copying it in. */
+    private fun addOne(app: AppChoice): AddOutcome {
+        val turned =
+            runCatching { WorkProfileSetup.turnOn(dpm, admin, app.packageName) }
+                .onFailure { Log.w(TAG, "Could not turn on ${app.packageName}", it) }
+                .getOrDefault(false)
+        val result =
+            when (val route = WorkSpace.route(app, turned)) {
+                AddResult.Confirming -> {
+                    runCatching { dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES) }
+                    if (copier.copy(app)) route else AddResult.Failed
+                }
+
+                else -> {
+                    route
+                }
+            }
+        Log.i(TAG, "Added ${app.packageName}: $result")
+        return AddOutcome(app, result)
+    }
+
+    /** On the Added screen: a Play Store app opens on the work Play Store. */
+    private fun openOutcome(outcome: AddOutcome) {
+        if (outcome.result == AddResult.OnPlay && !copier.openOnPlay(outcome.app)) {
+            ui.status = Status(t("not_added"))
+        }
+    }
+
+    /** Copies Android has finished asking about, shown as added or not. */
+    private fun updateCopies() {
+        if (ui.outcomes.none { it.result == AddResult.Confirming }) return
+        ui.outcomes =
+            ui.outcomes.map { outcome ->
+                val ended = Copies.result(outcome.app.packageName)
+                when {
+                    outcome.result != AddResult.Confirming || ended == null -> outcome
+                    ended -> outcome.copy(result = AddResult.Added)
+                    else -> outcome.copy(result = AddResult.Failed)
+                }
+            }
     }
 
     private fun open(row: WorkRow) {
@@ -316,6 +356,8 @@ class WorkActivity : ComponentActivity() {
         override fun addTicked() = this@WorkActivity.addTicked()
 
         override fun showAdd() = this@WorkActivity.showAdd()
+
+        override fun openOutcome(outcome: AddOutcome) = this@WorkActivity.openOutcome(outcome)
 
         override fun home() = this@WorkActivity.home()
 

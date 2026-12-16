@@ -62,6 +62,8 @@
     <string name="added_title">کام میں شامل کی گئیں</string>
     <string name="added_one">شامل ہو گئی</string>
     <string name="not_added">شامل نہیں ہو سکی</string>
+    <string name="on_play">کام کے Play Store سے انسٹال کرنے کے لیے تھپتھپائیں</string>
+    <string name="copy_wait">Android جو انسٹال دکھائے اس کی تصدیق کریں</string>
     <string name="added_body">یہ بریف کیس بیج کے ساتھ آپ کی ایپ فہرست میں ہیں۔</string>
     <string name="add_more">مزید شامل کریں</string>
     <string name="done">ہو گیا</string>

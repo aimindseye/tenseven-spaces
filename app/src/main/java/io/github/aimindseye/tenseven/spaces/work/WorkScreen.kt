@@ -58,6 +58,8 @@ interface WorkActions {
 
     fun showAdd()
 
+    fun openOutcome(outcome: AddOutcome)
+
     fun home()
 
     fun askRemove()

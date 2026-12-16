@@ -62,6 +62,8 @@
     <string name="added_title">נוספו לעבודה</string>
     <string name="added_one">נוספה</string>
     <string name="not_added">לא ניתן להוסיף</string>
+    <string name="on_play">הקישו כדי להתקין מחנות Play של העבודה</string>
+    <string name="copy_wait">אשרו את ההתקנה ש-Android מציג</string>
     <string name="added_body">הן ברשימת האפליקציות עם סמל התיק.</string>
     <string name="add_more">הוספת עוד</string>
     <string name="done">סיום</string>

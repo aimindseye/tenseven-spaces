@@ -62,6 +62,8 @@
     <string name="added_title">İş\'e eklendi</string>
     <string name="added_one">Eklendi</string>
     <string name="not_added">Eklenemedi</string>
+    <string name="on_play">İş Play Store\'dan yüklemek için dokunun</string>
+    <string name="copy_wait">Android\'in gösterdiği yüklemeyi onaylayın</string>
     <string name="added_body">Evrak çantası rozetiyle uygulama listenizdeler.</string>
     <string name="add_more">Daha fazla ekle</string>
     <string name="done">Bitti</string>

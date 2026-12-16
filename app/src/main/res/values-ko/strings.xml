@@ -62,6 +62,8 @@
     <string name="added_title">업무에 추가됨</string>
     <string name="added_one">추가됨</string>
     <string name="not_added">추가할 수 없음</string>
+    <string name="on_play">탭하여 업무용 Play 스토어에서 설치</string>
+    <string name="copy_wait">Android에 표시되는 설치를 확인하세요</string>
     <string name="added_body">서류 가방 배지와 함께 앱 목록에 있습니다.</string>
     <string name="add_more">더 추가</string>
     <string name="done">완료</string>

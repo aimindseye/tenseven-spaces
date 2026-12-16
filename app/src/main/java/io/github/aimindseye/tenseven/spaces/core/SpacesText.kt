@@ -88,6 +88,8 @@ object SpacesText {
             "added_title" to "Added to Work",
             "added_one" to "Added",
             "not_added" to "Could not be added",
+            "on_play" to "Tap to install from the work Play Store",
+            "copy_wait" to "Confirm the install Android shows",
             "added_body" to "They are in your app list with the briefcase badge.",
             "add_more" to "Add more",
             "done" to "Done",

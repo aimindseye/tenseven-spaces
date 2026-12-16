@@ -26,6 +26,10 @@ class PersonalAppsActivity : Activity() {
                     .putStringArrayListExtra(PersonalAnswer.EXTRA_PACKAGES, ArrayList(apps.map { it.packageName }))
                     .putStringArrayListExtra(PersonalAnswer.EXTRA_LABELS, ArrayList(apps.map { it.label }))
                     .putExtra(PersonalAnswer.EXTRA_FROM_PLAY, apps.map { it.fromPlay }.toBooleanArray())
+                    .putStringArrayListExtra(
+                        PersonalAnswer.EXTRA_APKS,
+                        ArrayList(apps.map { PersonalAnswer.joinApks(it.apks) }),
+                    )
             setResult(RESULT_OK, answer)
         }
         finish()

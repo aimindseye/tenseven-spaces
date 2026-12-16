@@ -24,11 +24,13 @@ if git ls-files | grep -E '(^|/)(keystore\.properties|local\.properties)$|\.(jks
     fail=1
 fi
 
-echo "== no permissions"
-# TenSeven Spaces works only through Android's profile-owner APIs. It requests no permission at all: no network,
-# contacts, storage, SMS, call, location or accessibility (see SECURITY.md).
-if grep -Eq '<uses-permission' app/src/main/AndroidManifest.xml; then
-    echo "TenSeven Spaces must not request any permission (see SECURITY.md)." >&2
+echo "== only the install permission"
+# TenSeven Spaces works through Android's profile-owner APIs. Its one permission is REQUEST_INSTALL_PACKAGES, to copy
+# an app the user picked into Work (Android confirms each install). No network, contacts, storage, SMS, call,
+# location or accessibility (see SECURITY.md).
+perms="$(grep -Eo '<uses-permission[^>]*android:name="[^"]+"' app/src/main/AndroidManifest.xml | grep -Eo '"[^"]+"$' || true)"
+if [[ "$perms" != '"android.permission.REQUEST_INSTALL_PACKAGES"' ]]; then
+    echo "TenSeven Spaces may request only REQUEST_INSTALL_PACKAGES (see SECURITY.md), found: $perms" >&2
     fail=1
 fi
 

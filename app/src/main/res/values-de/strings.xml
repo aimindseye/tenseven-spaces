@@ -62,6 +62,8 @@
     <string name="added_title">Zum Arbeitsbereich hinzugefügt</string>
     <string name="added_one">Hinzugefügt</string>
     <string name="not_added">Konnte nicht hinzugefügt werden</string>
+    <string name="on_play">Tippen, um es im Play Store für die Arbeit zu installieren</string>
+    <string name="copy_wait">Bestätigen Sie die Installation, die Android anzeigt</string>
     <string name="added_body">Sie stehen in Ihrer App-Liste mit dem Aktentaschen-Symbol.</string>
     <string name="add_more">Weitere hinzufügen</string>
     <string name="done">Fertig</string>
