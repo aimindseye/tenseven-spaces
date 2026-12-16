@@ -98,7 +98,10 @@ jobs:
           grep -E 'TenSevenSpaces|IntentForwarder|AndroidRuntime|CrossProfile' /tmp/list.log || true
           echo '== resolve as Work:'
           adb shell cmd package resolve-activity --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS -c android.intent.category.DEFAULT || true
-          adb shell dumpsys package | grep -niE 'cross|forward' | head -40 || true
+          adb shell dumpsys package > /tmp/dumpsys-package.txt || true
+          grep -n -B8 -A4 'ForwardIntentTo' /tmp/dumpsys-package.txt | head -120 || true
+          grep -n -B3 -A3 'action.LIST_APPS' /tmp/dumpsys-package.txt | head -60 || true
+          adb shell am start --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS 2>&1 | head -5 || true
           adb logcat -d | grep -iE 'IntentForwarder|CrossProfile' | head -20 || true
 
           grep -q 'Personal apps listed: [1-9]' /tmp/list.log || { echo "::error::The personal side did not answer"; exit 1; }
@@ -129,3 +132,4 @@ jobs:
             /tmp/emulator.log
             /tmp/list.log
             /tmp/add.log
+            /tmp/dumpsys-package.txt
