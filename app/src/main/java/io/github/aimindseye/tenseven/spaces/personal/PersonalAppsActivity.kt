@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.admin.DevicePolicyManager
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import io.github.aimindseye.tenseven.spaces.core.PersonalAnswer
 import io.github.aimindseye.tenseven.spaces.core.WorkSpace
 import io.github.aimindseye.tenseven.spaces.platform.PersonalApps
@@ -17,6 +18,7 @@ class PersonalAppsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val isWorkCopy = getSystemService(DevicePolicyManager::class.java).isProfileOwnerApp(packageName)
+        Log.i("TenSevenSpaces", "Personal side asked by $callingPackage (work copy $isWorkCopy, referrer $referrer)")
         if (isWorkCopy || callingPackage != packageName) {
             setResult(RESULT_CANCELED)
         } else {

@@ -96,6 +96,7 @@ jobs:
           adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' || true
           adb logcat -d > /tmp/list.log
           grep -E 'TenSevenSpaces|IntentForwarder|AndroidRuntime|CrossProfile' /tmp/list.log || true
+          adb shell dumpsys package | grep -iE -B1 -A6 'CrossProfileIntentFilter|cross-profile' | head -60 || true
 
           grep -q 'Personal apps listed: [1-9]' /tmp/list.log || { echo "::error::The personal side did not answer"; exit 1; }
           index="$(grep -oE "Add list [0-9]+ $other\$" /tmp/list.log | tr -d '\r' | grep -oE '[0-9]+' | head -1 || true)"
