@@ -41,6 +41,9 @@ object WorkProfileSetup {
             askPersonalForApps(dpm, admin)
             // Android sends the request across only when nothing in Work answers it, so this copy must not.
             setEnabled(context, PersonalAppsActivity::class.java, false)
+            val probe = Intent(PersonalAnswer.ACTION_LIST_APPS)
+            val found = context.packageManager.queryIntentActivities(probe, PackageManager.MATCH_DEFAULT_ONLY)
+            Log.i(TAG, "Personal apps request resolves to " + found.map { it.activityInfo?.name })
             setEnabled(context, MainActivity::class.java, true)
             val store = SpacesStore(context)
             if (!store.defaultAppsOn) {
