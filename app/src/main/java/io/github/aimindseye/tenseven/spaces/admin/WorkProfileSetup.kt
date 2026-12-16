@@ -42,6 +42,9 @@ object WorkProfileSetup {
             // Android sends the request across only when nothing in Work answers it, so this copy must not.
             setEnabled(context, PersonalAppsActivity::class.java, false)
             val probe = Intent(PersonalAnswer.ACTION_LIST_APPS)
+            val dial = Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:123"))
+            val dialFound = context.packageManager.queryIntentActivities(dial, 0)
+            Log.i(TAG, "Dial resolves to " + dialFound.map { it.activityInfo?.name })
             for (flags in listOf(0, PackageManager.MATCH_DEFAULT_ONLY, PackageManager.MATCH_DISABLED_COMPONENTS)) {
                 val found = context.packageManager.queryIntentActivities(probe, flags)
                 Log.i(TAG, "Personal apps request ($flags) resolves to " + found.map { it.activityInfo?.name })
