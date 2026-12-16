@@ -98,15 +98,6 @@ jobs:
           grep -E 'TenSevenSpaces|IntentForwarder|AndroidRuntime|CrossProfile' /tmp/list.log || true
           echo '== resolve as Work:'
           adb shell cmd package resolve-activity --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS -c android.intent.category.DEFAULT || true
-          adb shell dumpsys package > /tmp/dumpsys-package.txt || true
-          adb root > /dev/null 2>&1 || true; sleep 15
-          for u in 0 10; do echo "user $u: $(adb shell "cat /data/system/users/$u/package-restrictions.xml" | strings | grep -c LIST_APPS || true)"; done
-          adb shell cmd package query-activities --brief --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS 2>&1 | head -5 || true
-          grep -iE 'PackageManager|DevicePolicy|CrossProfile|ForwardIntent' /tmp/list.log | head -30 || true
-          grep -n -B8 -A4 'ForwardIntentTo' /tmp/dumpsys-package.txt | head -120 || true
-          grep -n -B3 -A3 'action.LIST_APPS' /tmp/dumpsys-package.txt | head -60 || true
-          adb shell am start --user "$work" -a io.github.aimindseye.tenseven.spaces.action.LIST_APPS 2>&1 | head -5 || true
-          adb logcat -d | grep -iE 'IntentForwarder|CrossProfile' | head -20 || true
 
           grep -q 'Personal apps listed: [1-9]' /tmp/list.log || { echo "::error::The personal side did not answer"; exit 1; }
           index="$(grep -oE "Add list [0-9]+ $other\$" /tmp/list.log | tr -d '\r' | grep -oE '[0-9]+' | head -1 || true)"
@@ -136,4 +127,3 @@ jobs:
             /tmp/emulator.log
             /tmp/list.log
             /tmp/add.log
-            /tmp/dumpsys-package.txt

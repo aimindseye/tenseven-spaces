@@ -41,14 +41,6 @@ object WorkProfileSetup {
             askPersonalForApps(dpm, admin)
             // Android sends the request across only when nothing in Work answers it, so this copy must not.
             setEnabled(context, PersonalAppsActivity::class.java, false)
-            val probe = Intent(PersonalAnswer.ACTION_LIST_APPS)
-            val dial = Intent(Intent.ACTION_DIAL, android.net.Uri.parse("tel:123"))
-            val dialFound = context.packageManager.queryIntentActivities(dial, 0)
-            Log.i(TAG, "Dial resolves to " + dialFound.map { it.activityInfo?.name })
-            for (flags in listOf(0, PackageManager.MATCH_DEFAULT_ONLY, PackageManager.MATCH_DISABLED_COMPONENTS)) {
-                val found = context.packageManager.queryIntentActivities(probe, flags)
-                Log.i(TAG, "Personal apps request ($flags) resolves to " + found.map { it.activityInfo?.name })
-            }
             setEnabled(context, MainActivity::class.java, true)
             val store = SpacesStore(context)
             if (!store.defaultAppsOn) {
@@ -95,6 +87,9 @@ object WorkProfileSetup {
         admin: ComponentName,
     ) {
         val filter = IntentFilter(PersonalAnswer.ACTION_LIST_APPS).apply { addCategory(Intent.CATEGORY_DEFAULT) }
+        // The flag names read backwards: PARENT_CAN_ACCESS_MANAGED lets the personal side's screens answer a request
+        // sent from Work (Android saves it as a Work -> personal filter). MANAGED_CAN_ACCESS_PARENT is the opposite
+        // direction and leaves the request with nowhere to go in Work.
         dpm.addCrossProfileIntentFilter(admin, filter, DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED)
         Log.i(TAG, "Work copy now asks the personal side for its apps")
     }
